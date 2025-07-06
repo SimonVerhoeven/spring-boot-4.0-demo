@@ -1,0 +1,275 @@
+= Spring Boot 3.5 - 
+:toc:
+:toc-placement:
+:toclevels: 3
+
+Spring Boot 3.5 released on
+
+== Upgrading
+
+There are some breaking changes that we need to keep in mind.
+
+=== No more public parent
+
+As of version 3.5 the `spring-boot-parent` module is no longer published, so make sure that if you were using it that you replace it with your own dependency management!
+
+== Actuator `heapdump` endpoint default `NONE` access
+
+The default access for this actuator endpoint is now none to help prevent sensitive data from leaking.
+To use it, you now need to both expose it and configure access.
+
+=== Boolean configuration properties
+
+In previous Spring Boot versions some `.enabled` properties treated any non-false value as true.
+As of 3.5 these properties have become stricter and must now be either `true` or `false`.
+
+=== Profile names
+
+These can now only contain letters, digits, dashes and underscores and can no longer begin with a dash or underscore.
+
+=== Redis
+
+* `spring.data.redis.database` is now ignored when `spring.data.redis.url` is configured bringing it in line with the host, port, username, and password properties.
+* `spring.data.redis.url` is now use to determine the database to use, if absent the default of `9` is used
+
+=== Prometheus Pushgateway
+
+To push metrics to a https://github.com/prometheus/pushgateway[Prometheus Pushgateway] we now need to leverage `io.prometheus:prometheus-metrics-exporter-pushgateway` rather than `io.prometheus:simpleclient_pushgateway`.
+
+If configured, we also need to adapt `management.prometheus.metrics.export.pushgateway.base-url` to `management.prometheus.metrics.export.pushgateway.address` in the following format: `host:port`.
+
+== New
+
+=== Annotations to register `Filter`
+
+An annotation-based alternative to `FilterRegistrationBean` has been added.
+
+[source,java]
+----
+@Configuration(proxyBeanMethods = false)
+class SomeConfiguration {
+
+    @Bean
+    @FilterRegistration(name = "some-filter", urlPatterns = "/demo/*", order = 0)
+    SomeFilter someFilter() {
+        return new SomeFilter();
+    }
+
+}
+----
+
+=== Annotations to register `Servlet`
+
+An annotation-based alternative to `ServletRegistrationBean` has been added.
+
+[source,java]
+----
+@Configuration(proxyBeanMethods = false)
+class SomeConfiguration {
+
+    @Bean
+    @FilterRegistration(name = "some-servlet", urlPatterns = "/demo/*", order = 0)
+    SomeServlet someServlet() {
+        return new SomeServlet();
+    }
+
+}
+----
+
+=== Autoconfiguration for bean background initialization
+
+A `bootstrapExecutor` bean is now autoconfigured if there's none yet.
+This requires a bean with the name applicationTaskExecutor` in the context, which is the case out of the box if you haven't defined a custom `Executor` bean.
+This enables https://docs.spring.io/spring-framework/reference/core/beans/java/composing-configuration-classes.html#beans-java-startup-background[bean background initialization] out of the box. This feature allows us to single out specific beans for background initialization.
+
+=== Structured logging
+
+We can now configure the format of the stack trace output through the `logging.structured.json.stacktrace.*` properties. It might for example be useful to limit the length dependent on your needs.
+
+For details please refer to the https://docs.spring.io/spring-boot/3.5/index.html/reference/features/logging.html#features.logging.structured.customizing-stack-traces[reference documentation].
+
+=== Trace Ids in HTTP response headers
+
+When your application uses Micrometer Observations with tracing enabled, you can now automatically add trace IDs (if present) as a `X-Trace-Id` HTTP response header using the following configuration.
+
+[source,properties]
+----
+management.observations.http.server.requests.write-trace-header=true
+----
+
+=== Spring Batch
+
+We can now customize the `JobParametersConverter` used by Spring Batch by defining a bean of that type.
+
+=== Autoconfigured AsyncTaskExecutor alongside Executor bean
+
+Spring Boot can now be configured to autoconfigure an `AsyncTaskExecutor` even when an `Executor` bean is present by setting the `spring.task.execution.mode` property to `force`.
+
+When running in this mode, all integrations, including regular `@Async` processing use the autoconfigured executor, unless an `AsyncConfigurer` bean is defined.
+
+=== ECS Structured Logging JSON
+
+The nested format is now used for ECS structure logging to improve the compatibility with backends ingesting the JSON.
+
+=== Cloud native buildpacks
+
+The default builder has been switched to `paketobuildpacks/builder-noble-java-tiny`.
+
+**Note: **: this image won't contain a shell or other utilities, if you do need these you can use the `paketobuildpacks/ubuntu-noble-run-base` image.
+
+Additionally, the integration logging has also been enhanced.
+
+=== ClientHttpConnector Builder and Configuration Properties
+
+Global properties such as timeout- and redirect settings can now be used for `WebClient` which aligns it with the added support for blocking clients in Spring Boot 3.4. (see for reference https://docs.spring.io/spring-boot/reference/io/rest-client.html#io.rest-client.webclient.configuration[the webclient configuration documentation].
+
+The new `ClientHttpConnectorBuilder` can be used to further customize the connector alongside the new properties.
+
+=== Properties
+
+* A new `@ConditionalOnBooleanProperty` annotation has been added
+* We can now ignore properties through `META-INF/additional-spring-configuration-metadata.json` when using the `spring-boot-configuration-processor`, the fact that certain properties have been ignored will also be tracked in `spring-configuration-metadata.json`
+* We can now load multiple properties from a single environment variable by prefixing it with the `env:` prefix.
+
+    Let's say we have an environment variable called `MULTILINE_CONFIGURATION` with the value:
+
+    ml.val1=value1
+    ml.val2=value2
+
+Which we can then leverage in our properties as:
+    my.multilineproperty=env:MULTILINE_CONFIGURATION
+
+* The default Spring MVC content types can now be configured through the new property `spring.mvc.contentnegotiation.default-content-types`.
+* The Redis Lettuce `ReadFrom` can now be configured using the `spring.data.redis.lettuce.read-from` property
+* Three new properties have been introduced for Prometheus pushgateway:
+- `management.prometheus.metrics.export.pushgateway.format` which can be set to `text` to push our metrics as plain text rather than using protobuf
+*-* `management.prometheus.metrics.export.pushgateway.scheme` to configure the scheme, so we can configure `https` to use SSL when pushing our metrics
+*-* `management.prometheus.metrics.export.pushgateway.token` to use token-based authentication rather than username and password
+* A `spring.r2dbc.pool.acquire-retry` has been added
+* `management.server.accesslog.prefix` has been renamed to `management.server.{server}.accesslog.prefix` (`{server}` can be `jetty`, `tomcat` or `undertow`)
+* The time between Kafka authentication attemps after an an exception can now be configured through: `spring.kafka.listener.auth-exception-retry-interval`.
+* `spring.data.mongodb.protocol` has been added so one can customize the used mongoDB protocol
+*  The `OTEL_RESOURCE_ATTRIBUTES` and `OTEL_SERVICE_NAME` environment variables are now supported, and when configured through configuration properties take precedence over those from the environment variables
+* The OpenTelemetry `service.namespace` resource attribute has been added, and it's value is read from the `spring.application.group` configuration property.
+* The `service.group` resource attribute has been deprecated, and will be removed in a future release
+* `spring.graphql.path` is now `spring.graphql.http.path` and `spring.graphql.sse.timeout` has been replaced with `spring.graphql.http.sse.timeout`
+* `OtlpMetricsProperties.url` no longer has a default value (Micrometer still provides its default value)
+* `JdbcTemplate` now has additional configuration properties to enable further customization, namely: `ignoreWarnings`, `skipResultsProcess`, `skipUndeclaredResults`, and `resultsMapCaseInsensitive`
+* `server.tomcat.use-apr` now defaults to `never`, so remember to set the property to `when-available` or `always` if you want to use Tomcat's APR.
+* `management.tracing.opentelemetry.export.*` properties can now be used to configure the span export
+* Setting `server.servlet.session.cookie.same-site` or `server.reactive.session.cookie.same-site` to `omitted` will not omit the `SameSite` attribute can be omitted from the session cookie.
+* `spring.batch.jdbc.validate-transaction-state` allows us to configure whether the transaction state is validated with the default being true thus preserving the current behaviour.
+* `spring.ldap.referral` can be used to set the Spring LDAP referral mode.
+* `spring.kafka.consumer.max-poll-interval` allows uw to manage Kafka’s maximum delay between poll invocations.
+* `spring.mvc.converters.preferred-json-mapper` has been deprecated in favour of `spring.http.converters.preferred-json-mapper`
+* `spring.codec.log-request-details` and `spring.codec.max-in-memory-size` have been deprecated in favour of the new `spring.http.codecs.log-request-details` and `spring.http.codecs.max-in-memory-size` properties respectively.
+* Switching from `org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientAutoConfiguration` to `org.springframework.boot.autoconfigure.security.oauth2.client.OAuth2ClientAutoConfiguration`
+* `spring.test.print-condition-evaluation-report` can be used to configure whether test failure details should be printed.
+* `spring.groovy.template.configuration.` properties have been deprecated in favour of new & existing `spring.groovy.template.` ones. Please refer to the https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.5-Configuration-Changelog[changelog] for a full listing.
+
+=== Mappings actuator endpoint
+
+https://docs.spring.io/spring-framework/6.2/reference/web/webmvc-functional.html[WebMvc.fn router functions] are now included in the mappings actuator endpoint.
+If you're curious about the response structure I recommend checking out the https://docs.spring.io/spring-boot/3.5/api/rest/actuator/mappings.html#mappings.retrieving.response-structure-dispatcher-servlets[Actuator REST API documentation].
+
+=== SSL support for Service connections,
+
+Client side SSL support has been added for the following service connections:
+
+* Cassandra
+* Couchbase
+* Elasticsearch
+* Kafka
+* MongoDB
+* RabbitMQ
+* Redis
+* Testcontainers through https://docs.spring.io/spring-boot/3.5-SNAPSHOT/reference/testing/testcontainers.html#testing.testcontainers.service-connections.ssl[new annotations]
+* Docker compose through https://docs.spring.io/spring-boot/3.5-SNAPSHOT/reference/features/dev-services.html#features.dev-services.docker-compose.ssl[labels].
+
+=== Native test with Maven
+
+The `nativeTest` profile has been brought in sync with `native` to improve the multi-modules project experience.
+As with the `native` profile the Spring Boot the Spring Boot and Native Build tools plugin must be defined in the project for Native test execution to occur.
+
+=== Auto-configured TaskExecutor names
+
+The autoconfigured `TaskExecutor` is no longer with the taskExecutor` and `applicationTaskExecutor` bean names, but only the former.
+Given this, if you're requesting the `Executor` by name do not forget to adapt it to use `applicationTaskExecutor`.
+
+If you cannot change it, you can add the alias through a `BeanFactoryPostProcessor`:
+
+[source,java]
+----
+@Configuration
+public class RenamingConfiguration {
+	@Bean
+    static BeanFactoryPostProcessor taskExecutorAliasBeanFactoryPostProcessor() {
+        return (beanFactory) -> beanFactory.registerAlias("applicationTaskExecutor", "taskExecutor");
+    }
+}
+----
+
+=== TestRestTemplate changes
+
+ The original `RestTemplate` settings are now also applied to the `TestRestTemplate`.
+The `HttpOption.ENABLE_REDIRECTS` option has also been deprecated.
+
+**Note:**
+
+In case this alteration causes issues, you can pick an alternative follow redirects strategy by using `TestRestTemplate.withRedirects(...)`.
+
+=== OAuth 2 client autoconfiguration
+
+The OAuth 2 Client autoconfiguration is now applied in more situations, and can be defined in a more granular manner.
+
+- `OAuth2ClientAutoConfiguration` configures OAuth 2 client related beans in non-reactive web application
+- `OAuth2ClientWebSecurityAutoConfiguration` configures OAuth 2 client based web security in a servlet web application
+- `ReactiveOAuth2ClientWebSecurityAutoConfiguration` configures OAuth 2 client based web security in a reactive web application
+- `ReactiveOAuth2ClientAutoConfiguration` configures reactive OAuth 2 client related beans in non servlet web application
+
+=== Varia
+
+* `@ConditionalOnProperty` and `@ConditionalOnBooleanProperty` are now `@Repeatable` through `ConditionalOnProperties` and `@ConditionalOnBooleanProperties` respectively.
+* Vibur DBCP Connection pool using a DataSourceBuilder is now supported
+* Spring Boot Actuator now also publishes metrics for SSL bundles including the chain count with their status and how long remains into each certificate chain expires
+* If there's a `TaskDecorator` bean present it will now be associated with scheduled tasks.
+* The `ThreadPoolTaskSchedulerBuilder` class has been updated so that it is now applied for programmatic schedulers created by the autoconfigured builder
+* Jackson modules that were added before the autoconfiguration was executed rather than overriding them.
+* The actuator’s process info contributor now contains virtual thread information when running on JDK 24 or later.
+* During Logback initialization Spring Boot now installs a logback `OnErrorConsoleStatusListener` to print error messages if needed.
+* We can now trigger Quartz jobs by sending an HTTP POST to the actuator endpoint at the `/actuator/quartz/jobs/\{groupName}/\{jobName}` URL. For reference, see the https://docs.spring.io/spring-boot/3.5-SNAPSHOT/api/rest/actuator/quartz.html#quartz.trigger-job[quartz trigger-job documentation]
+* `SanitizingFunction` now has convenience builder methods
+* We can now implement `@ConfigurationPropertiesBinding` annotated `@Bean` methods as lambdas.
+* Generic types from converter `@Bean` methods are now detected by ApplicationConversionService`.
+* A https://docs.micrometer.io/micrometer/reference/reference/jvm.html#_java_21_metrics[VirtualThreadsMetrics] bean is now autoconfigured if `io.micrometer:micrometer-java21` is on the classpath
+* `EndpointRequest` for both servlet and reactive stacks now supports matching on HTTP method.
+* An `ObjectDirectoryMapper` bean is now autoconfigured and used internally by `LdapTemplate`.
+* Logback and Log4j2 now use the console character set.
+* The `lldap/lldap` image can now be used with Docker Compose and Testcontainers, the latter through `LLdapContainer`
+* Zipkin's `URLConnectionSender` is no longer supported
+* A custom `BatchSpanProcessor` bean can now be defined
+* `Spring-JDBC` no longer needs to be on the classpath to autoconfigure a datasource if you're not using an embedded database without a connection pool.
+* * Spring Integration's `PollerMetadata` can now be customized through a `PollerMetadataCustomizer`.
+* Garbage collector information has been added to the actuator process info.
+* The process info actuator now also shares garbage collector information.
+* The `spring.groovy.template.configuration.\*` properties have been deprecated in favour of those under `spring.groovy.template.*`.
+* The Maven Mojo `BuildImage` readonly flag to remove Maven warnings has been removed.
+* `OtlpHttpLogRecordExporter`, `OtlpHttpSpanExporter`, `OtlpGrpcLogRecordExporter` and `OtlpGrpcSpanExporter` now have autoconfigured `MeterProvider` beans.
+* The unneeded `RECORD_COMPONENT` has been removed from `@DefaultValue`
+* The autoconfigured `RestClientSsl` bean now enhances rather than overrules the configuration from `HttpClientProperties`.
+* `RestClientAutoConfiguration` is now applied for reactive web applications that are using virtual threads and have a `applicationTaskExecutor` bean.
+** The behavior of `FilterRegistrationBean` for empty dispatcher types has been adjusted so that passing an empty `DispatcherType` set into the `setDispatcherTypes` methods which would be passed through to the server, this behaviour has been altered to behaving as `setDispatcherTypes(null)`, which aligns it to the `FilterRegistration` annotation.
+* The autoconfigured `OtlpMeterRegistry` now applies any provided `OtlpMetricsSender` bean.
+* You can now set histogram-flavour and max-buckets per meter registry (https://docs.spring.io/spring-boot/reference/actuator/metrics.html#actuator.metrics.getting-started[See Metrics])
+* The logging of, and if so the location of structured context data can now be logged through the new properties in `logging.structured.json.context`.
+* We can now adapt `ConstraintViolations` to `MethodValidationResults` by setting the new `spring.validation.method.adapt-constraint-violations` property to `true`
+* The AWS Advanced JDBC Wrapper is now auto-detected from `jdbc:aws-wrapper:…`, thus we no longer need to configure `spring.datasource.driver-class-name`.
+
+
+== Thoughts
+
+Spring Boot 3.5 continues the push to make its configuration more consistent and predictable which certainly helps the onboarding process. Of note are the Prometheus changes and the `spring-boot-parent` no longer being published.
+
+== References
+
+* https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.4-Release-Notes[The official release notes]
