@@ -9,7 +9,12 @@ Spring Boot 4.0 released on
 
 There are some breaking changes that we need to keep in mind.
 
-== New
+== Important
+
+=== SSL information
+
+The certificate validity threshold is no longer part of the SSL information contribution, to align the status `WILL_EXPIRE_SOON` will now also be `VALID`.
+Start and end of the certificate's validity remain part of the shared information.
 
 === Miscellaneous
 
