@@ -17,6 +17,10 @@ There are some breaking changes that we need to keep in mind.
 
 Support has been added for the auto-configuration of metric aspects for `@MeterTag` on methods annotated with `@Counted` and `@Timed` with a SpEL-based `ValueExpressionResolver` .
 
+==== Testcontainers
+
+The MongoDBAtlasLocalContainer is now also supported by the testcontainers `@ServiceConnection`.
+
 == Thoughts
 
 == References
