@@ -11,10 +11,12 @@ There are some breaking changes that we need to keep in mind.
 
 == Important
 
-=== SSL information
+=== SSL changes
 
 The certificate validity threshold is no longer part of the SSL information contribution, to align the status `WILL_EXPIRE_SOON` will now also be `VALID`.
 Start and end of the certificate's validity remain part of the shared information.
+
+There's also a new `expiringChains` in the details of the health response that contains all certificate chain which have at least one certificate that will expire within the configured threshold through `management.health.ssl.certificate-validity-warning-threshold`.
 
 === Miscellaneous
 
