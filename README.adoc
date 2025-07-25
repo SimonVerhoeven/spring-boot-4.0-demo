@@ -33,3 +33,4 @@ The MongoDBAtlasLocalContainer is now also supported by the testcontainers `@Ser
 == References
 
 * https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes[The official release notes]
+* https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide[Spring Boot 4 migration guide]
