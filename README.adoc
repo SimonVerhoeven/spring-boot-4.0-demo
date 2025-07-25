@@ -4,6 +4,7 @@
 :toclevels: 3
 
 Spring Boot 4.0 released on
+Do keep in mind that this version is now based on Spring framework 7, and if you're using Kotlin the minimum version is now Kotlin 2.2.
 
 == Upgrading
 
