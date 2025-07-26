@@ -33,6 +33,10 @@ Support has been added for the auto-configuration of metric aspects for `@MeterT
 
 The MongoDBAtlasLocalContainer is now also supported by the testcontainers `@ServiceConnection`.
 
+==== Varia
+
+* The error message for when configuration property binding fails ue to a class not found error has been improved
+
 == Thoughts
 
 == References
