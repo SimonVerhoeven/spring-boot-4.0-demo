@@ -12,6 +12,14 @@ There are some breaking changes that we need to keep in mind.
 
 == Important
 
+=== ConfigurationProperties
+
+
+Types annotated with `@ConfigurationProperties` can now reference types in a different module.
+If needed, add the annotation processor, and flag the type with `@ConfigurationPropertiesSource`.
+For more information please reference the [Configuration Metadata documentation].
+
+
 === SSL changes
 
 The certificate validity threshold is no longer part of the SSL information contribution, to align the status `WILL_EXPIRE_SOON` will now also be `VALID`.
