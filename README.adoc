@@ -3,8 +3,8 @@
 :toc-placement:
 :toclevels: 3
 
-Spring Boot 4.0 released on
-Do keep in mind that this version is now based on Spring framework 7, and if you're using Kotlin the minimum version is now Kotlin 2.2.
+Spring Boot 4.0 released on the 20th of November 2025.
+Something to keep in mind is that this version is based on Spring framework 7, and if you're using Kotlin the minimum version is now Kotlin 2.2.
 
 == Upgrading
 
