@@ -10,7 +10,14 @@ Spring Boot 4.0 released on the 20th of November 2025.
 It is important to keep in mind that this version is based on Spring framework 7, and if you're using Kotlin the minimum version is now Kotlin 2.2.
 So make sure to verify your implicitly imported dependencies.
 
-== Important changes
+== Interesting
+
+You can now pull the Spring boot milestone artifacts from Maven Central, whereas previously you needed to pull them from Spring's repository. 
+This makes our dependency management easier, smoothens our CI/CD integration, and has enhanced compatibility with secured build tools and repositories.
+
+You can find the dependencies at: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter/4.0.0-M1[Maven Repository - Spring Boot starter - milestone 1].
+
+== Important
 
 === ConfigurationProperties
 
