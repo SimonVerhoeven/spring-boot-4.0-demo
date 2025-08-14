@@ -4,21 +4,19 @@
 :toclevels: 3
 
 Spring Boot 4.0 released on the 20th of November 2025.
-Something to keep in mind is that this version is based on Spring framework 7, and if you're using Kotlin the minimum version is now Kotlin 2.2.
 
 == Upgrading
 
-There are some breaking changes that we need to keep in mind.
+It is important to keep in mind that this version is based on Spring framework 7, and if you're using Kotlin the minimum version is now Kotlin 2.2.
+So make sure to verify your implicitly imported dependencies.
 
-== Important
+== Important changes
 
 === ConfigurationProperties
-
 
 Types annotated with `@ConfigurationProperties` can now reference types in a different module.
 If needed, add the annotation processor, and flag the type with `@ConfigurationPropertiesSource`.
 For more information please reference the [Configuration Metadata documentation].
-
 
 === SSL changes
 
