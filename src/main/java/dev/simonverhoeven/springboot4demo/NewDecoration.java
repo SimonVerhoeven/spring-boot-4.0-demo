@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class NewDecoration {
-    
+
     @Bean
     @Order(1)
     public TaskDecorator firstDecorator() {

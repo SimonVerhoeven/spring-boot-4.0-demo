@@ -44,6 +44,56 @@ Multiple `TaskDecorator` beans are now supported by the auto-configuration for t
 In case there are multiple `TaskDecorator` beans a `CompositeTaskDecorator` bean ins created to delegate to them.
 They are individually invoked in the order defined by `@Order` and `@Ordered`.
 
+So rather than:
+
+[code,java]
+----
+@Bean
+public TaskDecorator customTaskDecorator() {
+    return runnable -> {
+        final var secondDecorator = secondDecorator().decorate(runnable);
+        return firstDecorator().decorate(secondDecorator);
+    };
+}
+
+public TaskDecorator firstDecorator() {
+    return runnable -> () -> {
+        System.out.println("First");
+        runnable.run();
+    };
+}
+
+public TaskDecorator secondDecorator() {
+    return runnable -> () -> {
+        System.out.println("Second");
+        runnable.run();
+    };
+}
+----
+
+We can now do:
+
+[code,java]
+----
+@Bean
+@Order(1)
+public TaskDecorator firstDecorator() {
+    return runnable -> () -> {
+        System.out.println("First");
+        runnable.run();
+    };
+}
+
+@Bean
+@Order(2)
+public TaskDecorator secondDecorator() {
+    return runnable -> () -> {
+        System.out.println("Second");
+        runnable.run();
+    };
+}
+----
+
 === Miscellaneous
 
 ==== Micrometer
@@ -56,7 +106,7 @@ The MongoDBAtlasLocalContainer is now also supported by the testcontainers `@Ser
 
 ==== Varia
 
-* The error message for when configuration property binding fails ue to a class not found error has been improved
+* The error message for when configuration property binding fails due to a class not found error has been improved
 
 == Thoughts
 
