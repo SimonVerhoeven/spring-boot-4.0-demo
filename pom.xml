@@ -9,6 +9,7 @@
 	<description>Demo project for Spring Boot 4</description>
 	<properties>
 		<java.version>24</java.version>
+        <maven.compiler.release>24</maven.compiler.release>
 		<spring.boot.version>4.0.0-M1</spring.boot.version>
 	</properties>
 	<dependencies>
@@ -42,6 +43,14 @@
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<version>${spring.boot.version}</version>
 			</plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+                <configuration>
+                    <release>24</release>
+                </configuration>
+            </plugin>
 		</plugins>
 	</build>
 </project>
