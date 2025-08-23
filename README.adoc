@@ -15,6 +15,10 @@ As this version is now based upon Spring Framework 7 there are certain things we
 * Gradle, you'll need to minimally be using 8.14 or 9.*.
 * A Servlet 6.1 compatible container, this also means that the undertow starter, and ability to use it as an embedded server has been dropped as Undertow is not compatible yet.
 
+=== Things to keep in mind
+
+* `JSpecify` nullability annotations have been added, thus if you're using Kotlin or a null checker in your build, a compilation failure might happen because some types might now be (non-)nullable.
+
 == Interesting
 
 You can now pull the Spring boot milestone artifacts from Maven Central, whereas previously you needed to pull them from Spring's repository. 
