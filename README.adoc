@@ -8,6 +8,9 @@ Spring Boot 4.0 released on the 20th of November 2025.
 == Upgrading
 
 It is important to keep in mind that this version is based on Spring framework 7, and if you're using Kotlin the minimum version is now Kotlin 2.2.
+
+If you're using Gradle, you'll need to minimally be using 8.14 or 9.*.
+
 So make sure to verify your implicitly imported dependencies.
 
 == Interesting
