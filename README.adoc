@@ -18,6 +18,7 @@ As this version is now based upon Spring Framework 7 there are certain things we
 === Things to keep in mind
 
 * `JSpecify` nullability annotations have been added, thus if you're using Kotlin or a null checker in your build, a compilation failure might happen because some types might now be (non-)nullable.
+* `javax.annotations.NonNull` and `org.springframework.lang.Nullable` can no longer be used to mark a parameter as optional, instead use `OptionalParameter`, or `org.jspecify.annotations.Nullable`.
 
 == Interesting
 
