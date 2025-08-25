@@ -17,8 +17,25 @@ As this version is now based upon Spring Framework 7 there are certain things we
 
 === Things to keep in mind
 
-* `JSpecify` nullability annotations have been added, thus if you're using Kotlin or a null checker in your build, a compilation failure might happen because some types might now be (non-)nullable.
+We should also pay attention to the following.
+
+==== JSpecify
+
+`JSpecify` nullability annotations have been added, thus if you're using Kotlin or a null checker in your build, a compilation failure might happen because some types might now be (non-)nullable.
+
+==== Nullability
+
 * `javax.annotations.NonNull` and `org.springframework.lang.Nullable` can no longer be used to mark a parameter as optional, instead use `OptionalParameter`, or `org.jspecify.annotations.Nullable`.
+
+==== Elasticsearch
+
+The https://www.elastic.co/docs/reference/elasticsearch/clients/java/transport/rest-client/[RestClient] has been deprecated in favour of https://www.elastic.co/docs/reference/elasticsearch/clients/java/transport/rest5-client/[Rest5-client].
+Accordingly, we should switch from `RestClientBuilderCustomizer` to `Rest5ClientBuilderCustomizer` to customize our client.
+
+`ElasticSearchClient` and `ReactiveElasticsearchClient` have been updated to use this updated version internally.
+
+As part of this revamp, the client code has been gathered in `co.elastic.clients:elasticsearch-java`, including the sniffer support.
+Hence the `org.elasticsearch.client:elasticsearch-rest-client` and `org.elasticsearch.client:elasticsearch-rest-client-sniffer` modules are no longer required and thus no longer managed by Spring Boot's dependency management.
 
 == Interesting
 
