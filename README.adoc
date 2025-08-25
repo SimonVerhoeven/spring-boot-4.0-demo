@@ -37,6 +37,11 @@ Accordingly, we should switch from `RestClientBuilderCustomizer` to `Rest5Client
 As part of this revamp, the client code has been gathered in `co.elastic.clients:elasticsearch-java`, including the sniffer support.
 Hence the `org.elasticsearch.client:elasticsearch-rest-client` and `org.elasticsearch.client:elasticsearch-rest-client-sniffer` modules are no longer required and thus no longer managed by Spring Boot's dependency management.
 
+==== Kafka
+
+`StreamBuilderFactoryBeanCustomizer` has been replaced with `StreamsBuilderFactoryBeanConfigurer`.
+One thing to keep in mind is that the default `Ordered` value is 0.
+
 == Interesting
 
 You can now pull the Spring boot milestone artifacts from Maven Central, whereas previously you needed to pull them from Spring's repository. 
