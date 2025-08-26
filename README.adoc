@@ -42,6 +42,10 @@ Hence the `org.elasticsearch.client:elasticsearch-rest-client` and `org.elastics
 `StreamBuilderFactoryBeanCustomizer` has been replaced with `StreamsBuilderFactoryBeanConfigurer`.
 One thing to keep in mind is that the default `Ordered` value is 0.
 
+==== Logback
+
+The default character set for Logback has been aligned with the behaviour of Log4j2. Thus the default character set of a log file is `UTF-8`, and for a console log `Console#charset()` with a fallback to `UTF-8` if unavailable.
+
 == Interesting
 
 You can now pull the Spring boot milestone artifacts from Maven Central, whereas previously you needed to pull them from Spring's repository. 
