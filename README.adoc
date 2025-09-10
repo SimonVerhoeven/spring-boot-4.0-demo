@@ -55,6 +55,12 @@ You can find the dependencies at: https://mvnrepository.com/artifact/org.springf
 
 == Important
 
+=== MongoDB
+
+You no longer need to include Spring DataMongoDB for the health indicators, the MongoDB Java Driver suffices. This also means that the health indicators have moved from `spring-boot-data-mongodb` to `spring-boot-mongodb`.
+
+We can also now manage how `BigDecimal` and `BigInteger` are stored through the new property `data.mongodb.representation.big-decimal`.
+
 === ConfigurationProperties
 
 Types annotated with `@ConfigurationProperties` can now reference types in a different module.
