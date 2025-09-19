@@ -15,6 +15,12 @@ As this version is now based upon Spring Framework 7 there are certain things we
 * Gradle, you'll need to minimally be using 8.14 or 9.*.
 * A Servlet 6.1 compatible container, this also means that the undertow starter, and ability to use it as an embedded server has been dropped as Undertow is not compatible yet.
 
+=== AOP starter renamed to AspectJ
+
+To make the scope of this starter clearer it has been renamed from `spring-boot-starter-aop` to `spring-boot-starter-aspectj`.
+
+Before renaming it, please do check if you actually use something `AspectJ` related such as an `org.aspectj.lang.annotation` annotation. If this isn't the case you can most likely remove this starter.
+
 === Things to keep in mind
 
 We should also pay attention to the following.
