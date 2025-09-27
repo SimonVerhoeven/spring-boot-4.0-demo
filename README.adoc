@@ -25,6 +25,16 @@ Before renaming it, please do check if you actually use something `AspectJ` rela
 
 We should also pay attention to the following.
 
+==== New modular design
+
+Spring Boot 4 sees a shift towards smaller, more focused modules rather than large jars.
+
+If you're using the starter POMs you should not encounter any issues. However, you might need to make some changes in case you're not using the starters, or using a framework that previously didn't have one.
+
+As always, you're certainly not forced to use the starters, you can declare direct module dependencies.
+
+This also impacts the package organization as each one now follows the `org.springframework.<module>` pattern.
+
 ==== JSpecify
 
 `JSpecify` nullability annotations have been added, thus if you're using Kotlin or a null checker in your build, a compilation failure might happen because some types might now be (non-)nullable.
