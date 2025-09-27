@@ -172,6 +172,11 @@ The MongoDBAtlasLocalContainer is now also supported by the testcontainers `@Ser
 
 * The error message for when configuration property binding fails due to a class not found error has been improved
 
+== Advice
+
+* If you get an auto-wiring failure for  `TestRestTemplate` you'll need to add a test-scoped dependency on `org.springframework.boot:spring-boot-starter-restclient`. This is related to new modular design.
+* The `MockitoTestExecutionListener` which was deprecated, and usually only used indirectly has been removed. If you do notice that your `@Mock` or `@Captor` annotated fields are no longer working as expected you'll need to use the `Mockito` `MockitoExtension`.
+
 == Thoughts
 
 == References
