@@ -83,6 +83,19 @@ You no longer need to include Spring DataMongoDB for the health indicators, the 
 
 We can also now manage how `BigDecimal` and `BigInteger` are stored through the new property `data.mongodb.representation.big-decimal`.
 
+Furthermore, some properties for configuring MongoDB have been renamed to more clearly reflect whether `Spring Data MongoDB is required`.
+
+To make this distinction clearer, these properties which previously begin with `spring.data.mongodb` will now begin with `spring.mongodb`.
+
+Some examples include:
+
+* `spring.mongodb.host`
+* `spring.mongodb.port`
+* `spring.mongodb.url`
+
+Management-related properties such as `management.health.mongo.enabled` have been renamed to use `mongodb` in their name (`management.health.mongodb.enabled`).
+
+
 === ConfigurationProperties
 
 Types annotated with `@ConfigurationProperties` can now reference types in a different module.
