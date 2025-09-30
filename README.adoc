@@ -15,6 +15,18 @@ As this version is now based upon Spring Framework 7 there are certain things we
 * Gradle, you'll need to minimally be using 8.14 or 9.*.
 * A Servlet 6.1 compatible container, this also means that the undertow starter, and ability to use it as an embedded server has been dropped as Undertow is not compatible yet.
 
+=== Removal of Uber-jar loader support
+
+As the classic uber-jar loader is no longer included in this release we'll need to remove any loader implementation configuration from our build file.
+
+In case of Maven this will be: `<loaderImplementation>CLASSIC</loaderImplementation>`.
+
+For Gradle: `loaderImplementation = org.springframework.boot.loader.tools.LoaderImplementation.CLASSIC` .
+
+=== Optional dependencies
+
+These are no longer included in uber jars, in case you need them you'll need to set the configuration setting `includeOptional` to `true`.
+
 === AOP starter renamed to AspectJ
 
 To make the scope of this starter clearer it has been renamed from `spring-boot-starter-aop` to `spring-boot-starter-aspectj`.
