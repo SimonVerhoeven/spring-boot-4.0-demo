@@ -94,6 +94,10 @@ To retain the old behaviour:
 
 `map.from(source::methodReturningNull).always().to(destination::stillInvoked);`
 
+==== Optional actuator endpoint parameters changes
+
+These must now be annotated with JSpecify's `@Nullable`.
+
 == Interesting
 
 You can now pull the Spring boot milestone artifacts from Maven Central, whereas previously you needed to pull them from Spring's repository. 
