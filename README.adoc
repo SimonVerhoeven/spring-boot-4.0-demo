@@ -94,12 +94,6 @@ To retain the old behaviour:
 
 `map.from(source::methodReturningNull).always().to(destination::stillInvoked);`
 
-
-
-
-
-This means we no longer need to use
-
 == Interesting
 
 You can now pull the Spring boot milestone artifacts from Maven Central, whereas previously you needed to pull them from Spring's repository. 
