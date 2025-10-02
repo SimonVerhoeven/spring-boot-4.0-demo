@@ -105,7 +105,7 @@ This makes our dependency management easier, smoothens our CI/CD integration, an
 
 You can find the dependencies at: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter/4.0.0-M1[Maven Repository - Spring Boot starter - milestone 1].
 
-== Important
+== New
 
 === MongoDB
 
@@ -200,6 +200,10 @@ public TaskDecorator secondDecorator() {
     };
 }
 ----
+
+=== `HttpServiceClient` annotation support
+
+Any interfaces annotated with this are now automatically registered if they're in a package that has been scanned by Spring Boot auto-configuration.
 
 === Miscellaneous
 
