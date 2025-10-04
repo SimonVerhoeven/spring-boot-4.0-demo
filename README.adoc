@@ -224,6 +224,10 @@ spring:
 
 A more modular module `spring-boot-autoconfigure-classic`, which provides access to all auto-configuration classes without the transitive dependencies to which they react has been added.
 
+==== New OpenTelemetry starter
+
+The new `spring-boot-starter-opentelemetry` starter will bring all the dependencies we need to export metrics and traces over the OpenTelemetry Protocol (OTLP), and auto-configure the OpenTelemetry SDK.
+
 === Miscellaneous
 
 ==== Micrometer
