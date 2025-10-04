@@ -33,6 +33,10 @@ To make the scope of this starter clearer it has been renamed from `spring-boot-
 
 Before renaming it, please do check if you actually use something `AspectJ` related such as an `org.aspectj.lang.annotation` annotation. If this isn't the case you can most likely remove this starter.
 
+=== Clearer private API - Auto-configuration classes
+
+Non-constant public members have been removed from auto-configuration classes, to make it clearer that auto-configuration was never meant as a public API.
+
 === Things to keep in mind
 
 We should also pay attention to the following.
@@ -241,6 +245,8 @@ The MongoDBAtlasLocalContainer is now also supported by the testcontainers `@Ser
 ==== Varia
 
 * The error message for when configuration property binding fails due to a class not found error has been improved
+* Auto-configured HTTP Clients that are backed by the JDK `HTTPClient` will now use virtual threading when `spring.threads.virtual.enabled` is `true`
+* We can now en-/disable console logging through the new `logging.console.enabled` property
 
 == Advice
 
