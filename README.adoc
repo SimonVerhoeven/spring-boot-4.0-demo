@@ -80,9 +80,15 @@ The default character set for Logback has been aligned with the behaviour of Log
 
 ==== Jackson
 
-Jackson 3 is now used, which includes a new package name (from `com.fasterxml.jackson` to `tools.jackson`). You can find the actual Jackson 3 change on their https://github.com/FasterXML/jackson/wiki/Jackson-Release-3.0#major-changesfeatures-in-30[wiki].
+Jackson 3 is now used as the preferre JSON library, which includes a new package name (from `com.fasterxml.jackson` to `tools.jackson`) except for `jackson-annotations` which remains to use the old group I and package structure. You can find the actual Jackson 3 change on their https://github.com/FasterXML/jackson/wiki/Jackson-Release-3.0#major-changesfeatures-in-30[wiki].
 
 Dependency management for Jackson 2 remains though, and you can still use a manually configured Jackson 2 `ObjectMapper` alongside the auto-configured Jackson 3 one. This means you shouldn't encounter any issues when using a library that requires Jackson 2.
+
+To increase the consistency with Jackson 3 certain classes have been renamed as well:
+
+* `JsonObjectSerializer` to `ObjectValueSerializer`
+* `JsonValueDeserializer` to `ObjectValueDeserializer`
+* `Jackson2ObjectMapperBuilderCustomizer` to `JsonMapperBuilderCustomizer`
 
 ==== Property mapper API changes
 
