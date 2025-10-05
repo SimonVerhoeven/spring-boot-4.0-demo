@@ -80,7 +80,7 @@ The default character set for Logback has been aligned with the behaviour of Log
 
 ==== Jackson
 
-Jackson 3 is now used as the preferre JSON library, which includes a new package name (from `com.fasterxml.jackson` to `tools.jackson`) except for `jackson-annotations` which remains to use the old group I and package structure. You can find the actual Jackson 3 change on their https://github.com/FasterXML/jackson/wiki/Jackson-Release-3.0#major-changesfeatures-in-30[wiki].
+Jackson 3 is now used as the preferred JSON library, which includes a new package name (from `com.fasterxml.jackson` to `tools.jackson`) except for `jackson-annotations` which remains to use the old group I and package structure. You can find the actual Jackson 3 change on their https://github.com/FasterXML/jackson/wiki/Jackson-Release-3.0#major-changesfeatures-in-30[wiki].
 
 Dependency management for Jackson 2 remains though, and you can still use a manually configured Jackson 2 `ObjectMapper` alongside the auto-configured Jackson 3 one. This means you shouldn't encounter any issues when using a library that requires Jackson 2.
 
@@ -107,6 +107,14 @@ To retain the old behaviour:
 ==== Optional actuator endpoint parameters changes
 
 These must now be annotated with JSpecify's `@Nullable`.
+
+==== Spring Retry changes
+
+The portfolio's moving from `Spring Retry` to the https://docs.spring.io/spring-framework/docs/7.0.x-SNAPSHOT/javadoc-api/org/springframework/core/retry/package-summary.html[new core features of Spring Framework]. Given this the dependency management of `Spring Retry` has been removed. So if your application relies on `Spring Retry` you will need to adapt your code to use the new version, or add an explicit dependency on it.
+
+`Spring Kafka` has also moved its retry capabilities, which also sees `spring.kafka.retry.topic.backoff.random` being replaced with `spring.kafka.retry.topic.backoff.jitter`. This new property also gives us more flexibility as this allows us to specify the value to be randomly added or substracted, whereas the old version only accepted whether there should be backoff delays.
+
+`Spring AMQP` is also following suit, and is introducing 2 dedicated customizers for retry features used by the `RetryTemplate` and message listeners: `RabbitTemplateRetrySettingsCustomizer` and `RabbitListenerRetrySettingsCustomizer`. Users of `RabbitRetryTemplateCustomizer` will need to migrate to one of these new interfaces.
 
 == Interesting
 
