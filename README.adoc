@@ -121,7 +121,7 @@ You can find the dependencies at: https://mvnrepository.com/artifact/org.springf
 
 You no longer need to include Spring DataMongoDB for the health indicators, the MongoDB Java Driver suffices. This also means that the health indicators have moved from `spring-boot-data-mongodb` to `spring-boot-mongodb`.
 
-We can also now manage how `BigDecimal` and `BigInteger` are stored through the new property `data.mongodb.representation.big-decimal`.
+Spring Data MongoDB no longer provides default representations for `BigDecimal` and `BigInteger`. An explicit configuration is now expected through the new properties `spring.data.mongodb.representation.big-decimal` and `spring.mongodb.representation.uuid` respectively.
 
 Furthermore, some properties for configuring MongoDB have been renamed to more clearly reflect whether `Spring Data MongoDB is required`.
 
