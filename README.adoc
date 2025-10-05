@@ -9,6 +9,10 @@ Spring Boot 4.0 released on the 20th of November 2025.
 
 As this version is now based upon Spring Framework 7 there are certain things we need to keep in mind.
 
+=== Spring Authorization server dependency management
+
+This is now part of Spring Security, see for reference the https://spring.io/blog/2025/09/11/spring-authorization-server-moving-to-spring-security-7-0[blog post] and as such the version is no longer overridden through the `spring-authorization-server.version` property, but rather `spring-security.version`.
+
 === Minimum requirement changes
 
 * Kotlin the minimum version is now Kotlin 2.2.
