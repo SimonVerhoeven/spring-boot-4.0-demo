@@ -250,6 +250,12 @@ A more modular module `spring-boot-autoconfigure-classic`, which provides access
 
 The new `spring-boot-starter-opentelemetry` starter will bring all the dependencies we need to export metrics and traces over the OpenTelemetry Protocol (OTLP), and auto-configure the OpenTelemetry SDK.
 
+==== New Persistence module
+
+General persistence-related code and properties such as `@EntityScan` have been moved to the new `spring-boot-persistence` module, so please don't forget to update your imports.
+
+The exception translation property has also moved from `spring.dao.exceptiontranslation.enabled` to `spring.persistence.exceptiontranslation.enabled`.
+
 === Miscellaneous
 
 ==== Micrometer
