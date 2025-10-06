@@ -5,6 +5,13 @@
 
 Spring Boot 4.0 released on the 20th of November 2025.
 
+== Interesting
+
+You can now pull the Spring boot milestone artifacts from Maven Central, whereas previously you needed to pull them from Spring's repository.
+This makes our dependency management easier, smoothens our CI/CD integration, and has enhanced compatibility with secured build tools and repositories.
+
+You can find the dependencies at: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter/4.0.0-M1[Maven Repository - Spring Boot starter - milestone 1].
+
 == Upgrading
 
 As this version is now based upon Spring Framework 7 there are certain things we need to keep in mind.
@@ -123,13 +130,6 @@ The portfolio's moving from `Spring Retry` to the https://docs.spring.io/spring-
 ==== BootstrapRegistry & EnvironmentPostProcessor package changes
 
 The former has moved from `org.springframework.boot` to `org.springframework.boot.bootstrap`, and the latter from `org.springframework.boot.env` to `org.springframework.boot`. If you've used thse in your code or `spring.factories` files please don't forget to update these.
-
-== Interesting
-
-You can now pull the Spring boot milestone artifacts from Maven Central, whereas previously you needed to pull them from Spring's repository. 
-This makes our dependency management easier, smoothens our CI/CD integration, and has enhanced compatibility with secured build tools and repositories.
-
-You can find the dependencies at: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter/4.0.0-M1[Maven Repository - Spring Boot starter - milestone 1].
 
 == New
 
