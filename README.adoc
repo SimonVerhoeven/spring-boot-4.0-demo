@@ -270,8 +270,6 @@ Support has been added for the auto-configuration of metric aspects for `@MeterT
 
 The MongoDBAtlasLocalContainer is now also supported by the testcontainers `@ServiceConnection`.
 
-== Varia
-
 * The error message for when configuration property binding fails due to a class not found error has been improved
 * Auto-configured HTTP Clients that are backed by the JDK `HTTPClient` will now use virtual threading when `spring.threads.virtual.enabled` is `true`
 * We can now en- and disable console logging through the new `logging.console.enabled` property
