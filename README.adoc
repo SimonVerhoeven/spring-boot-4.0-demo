@@ -120,6 +120,10 @@ The portfolio's moving from `Spring Retry` to the https://docs.spring.io/spring-
 
 `Spring AMQP` is also following suit, and is introducing 2 dedicated customizers for retry features used by the `RetryTemplate` and message listeners: `RabbitTemplateRetrySettingsCustomizer` and `RabbitListenerRetrySettingsCustomizer`. Users of `RabbitRetryTemplateCustomizer` will need to migrate to one of these new interfaces.
 
+==== BootstrapRegistry & EnvironmentPostProcessor package changes
+
+The former has moved from `org.springframework.boot` to `org.springframework.boot.bootstrap`, and the latter from `org.springframework.boot.env` to `org.springframework.boot`. If you've used thse in your code or `spring.factories` files please don't forget to update these.
+
 == Interesting
 
 You can now pull the Spring boot milestone artifacts from Maven Central, whereas previously you needed to pull them from Spring's repository. 
