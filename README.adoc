@@ -260,6 +260,10 @@ General persistence-related code and properties such as `@EntityScan` have been 
 
 The exception translation property has also moved from `spring.dao.exceptiontranslation.enabled` to `spring.persistence.exceptiontranslation.enabled`.
 
+=== Jackson
+
+We can now en- and disable `DataTimeFeature` settings on the auto-configured `JsonMapper` through the `spring.jackson.datetime.<feature-name>` properties.
+
 == Miscellaneous
 
 === Micrometer
