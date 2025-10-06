@@ -264,7 +264,15 @@ The exception translation property has also moved from `spring.dao.exceptiontran
 
 We can now en- and disable `DataTimeFeature` settings on the auto-configured `JsonMapper` through the `spring.jackson.datetime.<feature-name>` properties.
 
+=== Kotlin
+
+There's now a dedicated `spring-boot-kotlin-serialization` module and the associated `spring-boot-kotlin-serialization-starter` module. This will provide us with a `Json` bean with the available `spring.kotlin.serialization.*` properties.
+
+A `HttpMessageConverter` will also be contributed to the application ahead of other JSON converters.
+
 == Miscellaneous
+
+There have been various enhancements such as the DevTools restart, further refining of the JSpecify nullability annotations, et cetera. But there were some smaller changes I still wanted to highlight.
 
 === Micrometer
 
