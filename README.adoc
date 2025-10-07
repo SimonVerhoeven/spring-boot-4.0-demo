@@ -48,6 +48,14 @@ Before renaming it, please do check if you actually use something `AspectJ` rela
 
 Non-constant public members have been removed from auto-configuration classes, to make it clearer that auto-configuration was never meant as a public API.
 
+=== Fonts has been added to Common Static Locations
+
+If you're using `PathRequest#toStaticResources` beware that Spring Boot 4.0 adds a location to `/fonts/**` with the same security settings as your existing configuration.
+
+In case this isn't desirable you can exclude it in the same manner as other locations:
+
+`pathRequest.toStaticResources().atCommonLocations().excluding(StaticResourceLocation.FONTS);`
+
 === Things to keep in mind
 
 We should also pay attention to the following.
