@@ -139,7 +139,14 @@ The portfolio's moving from `Spring Retry` to the https://docs.spring.io/spring-
 
 ==== BootstrapRegistry & EnvironmentPostProcessor package changes
 
-The former has moved from `org.springframework.boot` to `org.springframework.boot.bootstrap`, and the latter from `org.springframework.boot.env` to `org.springframework.boot`. If you've used thse in your code or `spring.factories` files please don't forget to update these.
+The former has moved from `org.springframework.boot` to `org.springframework.boot.bootstrap`, and the latter from `org.springframework.boot.env` to `org.springframework.boot`. If you've used these in your code or `spring.factories` files please don't forget to update these.
+
+==== Spring Session changes
+
+In the continued spirit of clarity and consistency, the properties for Redis and MongoDB respectively have been moved to reflect their dependency on Spring Data.
+
+They now begin with `spring.session.data.redis` and `spring.session.data.mongodb` respectively.
+For example, `spring.session.redis.namespace` has become `spring.session.data.redis.namespace`.
 
 == New
 
