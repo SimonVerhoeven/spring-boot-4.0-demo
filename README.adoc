@@ -304,6 +304,10 @@ The MongoDBAtlasLocalContainer is now also supported by the testcontainers `@Ser
 * We can now en- and disable console logging through the new `logging.console.enabled` property
 * The liveliness and readiness probe are now enabled by default
 
+=== Lettuce - Redis Static Master/Replica
+
+This feature is now supported by Lettuce, all we need to do is provide a list of static noes to the new `spring.data.redis.masterreplica.nodes` property.
+
 == Advice
 
 * If you get an auto-wiring failure for  `TestRestTemplate` you'll need to add a test-scoped dependency on `org.springframework.boot:spring-boot-starter-restclient`. This is related to new modular design.
