@@ -304,9 +304,21 @@ The MongoDBAtlasLocalContainer is now also supported by the testcontainers `@Ser
 * We can now en- and disable console logging through the new `logging.console.enabled` property
 * The liveliness and readiness probe are now enabled by default
 
-=== Lettuce - Redis Static Master/Replica
+=== Redis
 
-This feature is now supported by Lettuce, all we need to do is provide a list of static noes to the new `spring.data.redis.masterreplica.nodes` property.
+We also see some Redi related changes.
+
+==== Static Master/Replica support by Letuce
+
+All we need to do is provide a list of static noes to the new `spring.data.redis.masterreplica.nodes` property.
+
+==== Observability
+
+The auto-configuration for observability has been adapter to auto-configure MicrometerTracing, rather than MicrometerCommandLatencyRecorder. The former operates on the Observation API and provides both metrics and spans.
+
+=== Dependencies
+
+We can now set `Spring-Boot-Jar-Type` to `development-tool` in our `MANIFEST.MF` file to exclude dependencies from uber jars.
 
 == Advice
 
