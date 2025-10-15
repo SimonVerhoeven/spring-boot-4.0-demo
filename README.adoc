@@ -306,7 +306,7 @@ The MongoDBAtlasLocalContainer is now also supported by the testcontainers `@Ser
 
 === Redis
 
-We also see some Redi related changes.
+We also see some Redis related changes.
 
 ==== Static Master/Replica support by Letuce
 
