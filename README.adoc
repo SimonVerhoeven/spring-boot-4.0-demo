@@ -320,6 +320,10 @@ The auto-configuration for observability has been adapter to auto-configure Micr
 
 We can now set `Spring-Boot-Jar-Type` to `development-tool` in our `MANIFEST.MF` file to exclude dependencies from uber jars.
 
+=== Miscellaneous
+
+* AWS Elastic Container Service is now a recognize https://docs.spring.io/spring-boot/api/java/org/springframework/boot/cloud/CloudPlatform.html[CloudPlatform].
+
 == Advice
 
 * If you get an auto-wiring failure for  `TestRestTemplate` you'll need to add a test-scoped dependency on `org.springframework.boot:spring-boot-starter-restclient`. This is related to new modular design.
