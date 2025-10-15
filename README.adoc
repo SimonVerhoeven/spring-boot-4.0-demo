@@ -25,6 +25,8 @@ This is now part of Spring Security, see for reference the https://spring.io/blo
 * Kotlin the minimum version is now Kotlin 2.2.
 * Gradle, you'll need to minimally be using 8.14 or 9.*.
 * A Servlet 6.1 compatible container, this also means that the undertow starter, and ability to use it as an embedded server has been dropped as Undertow is not compatible yet.
+* The GraalVM native image baseline has been raised to 25
+* Spring boot new verifies whether native images support at least Java 2t, if not it'll refuse to start
 
 === Removal of Uber-jar loader support
 
