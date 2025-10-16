@@ -150,6 +150,10 @@ In the continued spirit of clarity and consistency, the properties for Redis and
 They now begin with `spring.session.data.redis` and `spring.session.data.mongodb` respectively.
 For example, `spring.session.redis.namespace` has become `spring.session.data.redis.namespace`.
 
+=== Transactionality
+
+The `spring-boot-tx` module has been renamed to `spring-boot-transaction`.
+
 == New
 
 === MongoDB
