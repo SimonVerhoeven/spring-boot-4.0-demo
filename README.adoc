@@ -113,6 +113,8 @@ To increase the consistency with Jackson 3 certain classes have been renamed as 
 
 Furthermore, the JSON-specific `spring.jackson.read.*` and `spring.jackson.write.*` properties have been moved to dedicated packages (respectively `spring.jackson.json.read` and `spring.jackson.json.write`).
 
+To assist with this migration, the `spring.jackson.use-jackson2-defaults` property has been added which when set to `true` will configure the `JsonMapper` with defaults that align as close as possible with the `Jackson 2` defaults in `Spring Boot 3.*`.
+
 ==== Property mapper API changes
 
 The `PropertyMapper` class will no longer call adapter or predicate methods by default when the source value is `null`. This removes the need for the `alwaysApplyingNotNull` method, which has thus also been removed. If you want to keep the old behaviour you'll need to use the new `always` method.
