@@ -16,6 +16,10 @@ You can find the dependencies at: https://mvnrepository.com/artifact/org.springf
 
 As this version is now based upon Spring Framework 7 there are certain things we need to keep in mind.
 
+=== Removal of Spock
+
+This has been removed as it doesn't support Groovy 5 yet. So if you're using Spock you'll need to add an explicit dependency on it once the Groovy 5 support has been added.
+
 === Spring Authorization server dependency management
 
 This is now part of Spring Security, see for reference the https://spring.io/blog/2025/09/11/spring-authorization-server-moving-to-spring-security-7-0[blog post] and as such the version is no longer overridden through the `spring-authorization-server.version` property, but rather `spring-security.version`.
