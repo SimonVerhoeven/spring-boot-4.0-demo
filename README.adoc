@@ -78,7 +78,7 @@ This also impacts the package organization as each one now follows the `org.spri
 
 ==== JSpecify
 
-`JSpecify` nullability annotations have been added, thus if you're using Kotlin or a null checker in your build, a compilation failure might happen because some types might now be (non-)nullable.
+`JSpecify` nullability annotations have been added, thus if you're using Kotlin or a null checker in your build, a compilation failure might happen because some types might now be (non-)nullable. The Spring nullability annotations have been deprecated in favour of these.
 
 ==== Nullability
 
