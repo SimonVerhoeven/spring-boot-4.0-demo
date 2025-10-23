@@ -263,6 +263,12 @@ public TaskDecorator secondDecorator() {
 }
 ----
 
+=== RestTestClient
+
+The new https://docs.spring.io/spring-framework/reference/7.0/testing/resttestclient.html[RestTestClient] can now be autowired in a `@SpringBootTest` annotated test, or when `@AutoConigureMockMvc` is used which will then operate on the underlying `MockMvc` instance.
+
+We can, for example, leverage this to target a running server when performing integration tests.
+
 === `HttpServiceClient` annotation support
 
 Any interfaces annotated with this are now automatically registered if they're in a package that has been scanned by Spring Boot auto-configuration.
