@@ -24,6 +24,12 @@ This has been removed as it doesn't support Groovy 5 yet. So if you're using Spo
 
 This is now part of Spring Security, see for reference the https://spring.io/blog/2025/09/11/spring-authorization-server-moving-to-spring-security-7-0[blog post] and as such the version is no longer overridden through the `spring-authorization-server.version` property, but rather `spring-security.version`.
 
+=== Testcontainers 2.0
+
+This release switches to Testcontainers 2.0 in which all modules have been prefixed with `testcontainers-`. and the container classes have been moved to a package matching the name of the module. So please remember to update your dependencies accordingly.
+
+For reference please check the https://github.com/testcontainers/testcontainers-java/releases/tag/2.0.0[Testcontainers 2.0 release notes].
+
 === Minimum requirement changes
 
 * Kotlin the minimum version is now Kotlin 2.2.
