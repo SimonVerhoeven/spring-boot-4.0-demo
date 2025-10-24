@@ -3,7 +3,7 @@
 :toc-placement:
 :toclevels: 3
 
-Spring Boot 4.0 released on the 20th of November 2025.
+Spring Boot 4.0 was released on the 20th of November 2025.
 
 == Interesting
 
@@ -29,14 +29,6 @@ This is now part of Spring Security, see for reference the https://spring.io/blo
 This release switches to Testcontainers 2.0 in which all modules have been prefixed with `testcontainers-`. and the container classes have been moved to a package matching the name of the module. So please remember to update your dependencies accordingly.
 
 For reference please check the https://github.com/testcontainers/testcontainers-java/releases/tag/2.0.0[Testcontainers 2.0 release notes].
-
-=== Minimum requirement changes
-
-* Kotlin the minimum version is now Kotlin 2.2.
-* Gradle, you'll need to minimally be using 8.14 or 9.*.
-* A Servlet 6.1 compatible container is needed, this also means that the undertow starter, and ability to use it as an embedded server has been dropped as Undertow is not compatible yet.
-* The GraalVM native image baseline has been raised to 25
-* Spring boot new verifies whether native images support at least Java 2t, if not it'll refuse to start
 
 === Removal of Uber-jar loader support
 
@@ -67,6 +59,18 @@ If you're using `PathRequest#toStaticResources` beware that Spring Boot 4.0 adds
 In case this isn't desirable you can exclude it in the same manner as other locations:
 
 `pathRequest.toStaticResources().atCommonLocations().excluding(StaticResourceLocation.FONTS);`
+
+=== Transactionality
+
+The `spring-boot-tx` module has been renamed to `spring-boot-transaction`.
+
+=== Minimum requirement changes
+
+* Kotlin the minimum version is now Kotlin 2.2.
+* Gradle, you'll need to minimally be using 8.14 or 9.*.
+* A Servlet 6.1 compatible container is needed, this also means that the undertow starter, and ability to use it as an embedded server has been dropped as Undertow is not compatible yet.
+* The GraalVM native image baseline has been raised to 25
+* Spring boot new verifies whether native images support at least Java 25, if not, it'll refuse to start
 
 === Things to keep in mind
 
@@ -168,10 +172,6 @@ In the continued spirit of clarity and consistency, the properties for Redis and
 
 They now begin with `spring.session.data.redis` and `spring.session.data.mongodb` respectively.
 For example, `spring.session.redis.namespace` has become `spring.session.data.redis.namespace`.
-
-=== Transactionality
-
-The `spring-boot-tx` module has been renamed to `spring-boot-transaction`.
 
 == New
 
