@@ -72,6 +72,12 @@ The `spring-boot-tx` module has been renamed to `spring-boot-transaction`.
 * The GraalVM native image baseline has been raised to 25
 * Spring boot new verifies whether native images support at least Java 25, if not, it'll refuse to start
 
+=== HttpMessageConverters
+
+This has been deprecated given it had certain issues such as the conflation of client and server side converters.
+While our custom `org.springframework.boot.http.converter.autoconfigure.HttpMessageConverters` beans can still be used, the type itself is deprecated.
+Instead, we should leverage `ClientHttpMessageConvertersCustomizer` and `ServerHttpMessageConvertersCustomizer` respectively for enhanced flexibility.
+
 === Things to keep in mind
 
 We should also pay attention to the following.
