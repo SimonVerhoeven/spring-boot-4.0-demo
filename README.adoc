@@ -85,6 +85,10 @@ Given the Hibernate relocations, there have been certain dependency changes:
 * hibernate-jpamodelgen has been replaced with hibernate-processor.
 * hibernate-proxool and hibernate-vibur are no longer published.
 
+=== Spring Pulsar
+
+Given that reactive support was removed from Spring Pulsar 2.0, Spring Boot will no longer autoconfigure Spring Pulsar Reactive nor manage the reactive Pulsar client.
+
 === Things to keep in mind
 
 We should also pay attention to the following.
