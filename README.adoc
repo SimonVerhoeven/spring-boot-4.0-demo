@@ -190,6 +190,18 @@ In the continued spirit of clarity and consistency, the properties for Redis and
 They now begin with `spring.session.data.redis` and `spring.session.data.mongodb` respectively.
 For example, `spring.session.redis.namespace` has become `spring.session.data.redis.namespace`.
 
+=== Adapted `spring-boot-micrometer-tracing`
+
+It has been modularized with 2 new modules: `spring-boot-micrometer-tracing-brave` and `spring-boot-micrometer-tracing-opentelemetry` which house their respective tracing support for Micrometer tracing.
+
+Alongside this, certain properties have been renamed:
+
+* `management.{name}.tracing.export.enabled` to `management.tracing.export.{name}.enabled`
+* `management.{name}.logging.export.enabled` to `management.logging.export.{name}.enabled`
+* `management.opentelemetry.logging.export.**` to `management.opentelemetry.logging.export.otlp.**`
+* `management.zipkin.tracing.**` to `management.tracing.export.zipkin.**`
+
+
 == New
 
 === MongoDB
