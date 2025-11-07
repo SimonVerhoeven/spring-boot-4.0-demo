@@ -198,8 +198,8 @@ Alongside this, certain properties have been renamed:
 
 * `management.{name}.tracing.export.enabled` to `management.tracing.export.{name}.enabled`
 * `management.{name}.logging.export.enabled` to `management.logging.export.{name}.enabled`
-* `management.opentelemetry.logging.export.*` to `management.opentelemetry.logging.export.otlp.*`
-* `management.zipkin.tracing.**` to `management.tracing.export.zipkin.**`
+* `management.opentelemetry.logging.export.\*` to `management.opentelemetry.logging.export.otlp.*`
+* `management.zipkin.tracing.\**` to `management.tracing.export.zipkin.**`
 
 
 == New
