@@ -231,7 +231,7 @@ Management-related properties such as `management.health.mongo.enabled` have bee
 
 Types annotated with `@ConfigurationProperties` can now reference types in a different module.
 If needed, add the annotation processor, and flag the type with `@ConfigurationPropertiesSource`.
-For more information please reference the [Configuration Metadata documentation].
+For more information, please reference the [Configuration Metadata documentation].
 
 === SSL changes
 
@@ -388,7 +388,10 @@ We can now set `Spring-Boot-Jar-Type` to `development-tool` in our `MANIFEST.MF`
 
 === Miscellaneous
 
-* AWS Elastic Container Service is now a recognize https://docs.spring.io/spring-boot/api/java/org/springframework/boot/cloud/CloudPlatform.html[CloudPlatform].
+* AWS Elastic Container Service is now a recognized https://docs.spring.io/spring-boot/api/java/org/springframework/boot/cloud/CloudPlatform.html[CloudPlatform].
+* `OpenTelemetryLoggingAutoConfiguration` has been extracted from `OpenTelemetrySdkAutoConfiguration`.
+* `OnlyOnceLoggingDenyMeterFilter` has been renamed to `MaximumAllowableTagsMeterFilter`
+* `HtmlUnit` attributes in `@AutoConfigureWebMvc` have been moved, and a new url attribute is now supported
 
 == Advice
 
