@@ -177,11 +177,11 @@ The portfolio's moving from `Spring Retry` to the https://docs.spring.io/spring-
 
 `Spring Kafka` has also moved its retry capabilities, which also sees `spring.kafka.retry.topic.backoff.random` being replaced with `spring.kafka.retry.topic.backoff.jitter`. This new property also gives us more flexibility as this allows us to specify the value to be randomly added or substracted, whereas the old version only accepted whether there should be backoff delays.
 
-`Spring AMQP` is also following suit, and is introducing 2 dedicated customizers for retry features used by the `RetryTemplate` and message listeners: `RabbitTemplateRetrySettingsCustomizer` and `RabbitListenerRetrySettingsCustomizer`. Users of `RabbitRetryTemplateCustomizer` will need to migrate to one of these new interfaces.
+`Spring AMQP` is also following suit, and is introducing two dedicated customizers for retry features used by the `RetryTemplate` and message listeners: `RabbitTemplateRetrySettingsCustomizer` and `RabbitListenerRetrySettingsCustomizer`. Users of `RabbitRetryTemplateCustomizer` will need to migrate to one of these new interfaces.
 
 ==== BootstrapRegistry & EnvironmentPostProcessor package changes
 
-The former has moved from `org.springframework.boot` to `org.springframework.boot.bootstrap`, and the latter from `org.springframework.boot.env` to `org.springframework.boot`. If you've used these in your code or `spring.factories` files please don't forget to update these.
+The former has moved from `org.springframework.boot` to `org.springframework.boot.bootstrap`, and the latter from `org.springframework.boot.env` to `org.springframework.boot`. If you've used these in your code or `spring.factories` files please remember to update these.
 
 ==== Spring Session changes
 
@@ -216,7 +216,7 @@ Spring Data MongoDB no longer provides default representations for `BigDecimal` 
 
 Furthermore, some properties for configuring MongoDB have been renamed to more clearly reflect whether `Spring Data MongoDB is required`.
 
-To make this distinction clearer, these properties which previously begin with `spring.data.mongodb` will now begin with `spring.mongodb`.
+To clarify this distinction, these properties which previously begin with `spring.data.mongodb` will now begin with `spring.mongodb`.
 
 Some examples include:
 
