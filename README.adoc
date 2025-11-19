@@ -414,7 +414,13 @@ We can now set `Spring-Boot-Jar-Type` to `development-tool` in our `MANIFEST.MF`
 
 == Thoughts
 
+Spring Boot 4 once again contains some very nice enhancements.
+This release sees strong enhancements in regard to resiliency, API versioning, and the convenience of configuring HTTP service clients.
+
 == References
 
+* https://github.com/SimonVerhoeven?tab=repositories[This repository]
+* https://github.com/SimonVerhoeven/spring-framework-7-demo[Spring framework 7 demo]
+* https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.0-Release-Notes[Official Spring Framework 7 release notes]
 * https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes[The official release notes]
 * https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide[Spring Boot 4 migration guide]
