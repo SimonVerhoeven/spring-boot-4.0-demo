@@ -14,7 +14,7 @@ You can find the dependencies at: https://mvnrepository.com/artifact/org.springf
 
 == Upgrading
 
-As this version is now based upon Spring Framework 7 there are certain things we need to keep in mind.
+As this version is now based upon Spring Framework 7, there are certain things we need to keep in mind.
 
 === Removal of Spock
 
@@ -201,7 +201,6 @@ Alongside this, certain properties have been renamed:
 * `management.opentelemetry.logging.export.\*` to `management.opentelemetry.logging.export.otlp.*`
 * `management.zipkin.tracing.\**` to `management.tracing.export.zipkin.**`
 
-
 == New
 
 === Jersey Support
@@ -226,7 +225,6 @@ Some examples include:
 
 Management-related properties such as `management.health.mongo.enabled` have been renamed to use `mongodb` in their name (`management.health.mongodb.enabled`).
 
-
 === ConfigurationProperties
 
 Types annotated with `@ConfigurationProperties` can now reference types in a different module.
@@ -244,7 +242,7 @@ These changes will help reduce the number of false positives.
 
 === JmsClient
 
-The new https://docs.spring.io/spring-framework/docs/7.0.x-SNAPSHOT/javadoc-api/org/springframework/jms/core/JmsClient.html[JmsClient] is now supported by the JMS auto-configuration.
+The new https://docs.spring.io/spring-framework/docs/7.0.x-SNAPSHOT/javadoc-api/org/springframework/jms/core/JmsClient.html[JmsClient] is now supported by the JMS autoconfiguration.
 
 === Task decoration
 
@@ -343,11 +341,11 @@ spring:
 
 === A more modular module - spring-boot-autoconfigure-classic
 
-A more modular module `spring-boot-autoconfigure-classic`, which provides access to all auto-configuration classes without the transitive dependencies to which they react has been added.
+A more modular module `spring-boot-autoconfigure-classic`, which provides access to all autoconfiguration classes without the transitive dependencies to which they react has been added.
 
 === New OpenTelemetry starter
 
-The new `spring-boot-starter-opentelemetry` starter will bring all the dependencies we need to export metrics and traces over the OpenTelemetry Protocol (OTLP), and auto-configure the OpenTelemetry SDK.
+The new `spring-boot-starter-opentelemetry` starter will bring all the dependencies we need to export metrics and traces over the OpenTelemetry Protocol (OTLP), and autoconfigure the OpenTelemetry SDK.
 
 === New Persistence module
 
@@ -380,7 +378,7 @@ Support has been added for the auto-configuration of metric aspects for `@MeterT
 The MongoDBAtlasLocalContainer is now also supported by the testcontainers `@ServiceConnection`.
 
 * The error message for when configuration property binding fails due to a class not found error has been improved
-* Auto-configured HTTP Clients that are backed by the JDK `HTTPClient` will now use virtual threading when `spring.threads.virtual.enabled` is `true`
+* Autoconfigured HTTP Clients that are backed by the JDK `HTTPClient` will now use virtual threading when `spring.threads.virtual.enabled` is `true`
 * We can now en- and disable console logging through the new `logging.console.enabled` property
 * The liveliness and readiness probe are now enabled by default
 
@@ -394,7 +392,7 @@ All we need to do is provide a list of static noes to the new `spring.data.redis
 
 ==== Observability
 
-The auto-configuration for observability has been adapter to auto-configure MicrometerTracing, rather than MicrometerCommandLatencyRecorder. The former operates on the Observation API and provides both metrics and spans.
+The autoconfiguration for observability has been adapter to autoconfigure MicrometerTracing, rather than MicrometerCommandLatencyRecorder. The former operates on the Observation API and provides both metrics and spans.
 
 === Dependencies
 
