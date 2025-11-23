@@ -359,7 +359,7 @@ We can now en- and disable `DataTimeFeature` settings on the auto-configured `Js
 
 === Kotlin
 
-There's now a dedicated `spring-boot-kotlin-serialization` module and the associated `spring-boot-kotlin-serialization-starter` module. This will provide us with a `Json` bean with the available `spring.kotlin.serialization.*` properties.
+There's now a dedicated `spring-boot-kotlin-serialization` module and the associated `spring-boot-kotlin-serialization-starter` module. This will provide us with a `Json` bean with the available `spring.kotlinx.serialization.json.*` properties.
 
 A `HttpMessageConverter` will also be contributed to the application ahead of other JSON converters.
 
