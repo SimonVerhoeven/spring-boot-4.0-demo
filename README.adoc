@@ -16,6 +16,13 @@ You can find the dependencies at: https://mvnrepository.com/artifact/org.springf
 
 As this version is now based upon Spring Framework 7, there are certain things we need to keep in mind.
 
+=== Preparing the upgrade
+
+Before starting the upgrade, I strongly recommend upgrading to the latest version of Spring Boot 3.* to ensure you're using the latest version of the dependencies. After this please look if you're using any deprecated Spring classes or methods and migrate to the recommended implementation since they will have been removed in 4.*.
+
+Next, it's always a good idea to contrast https://docs.spring.io/spring-boot/3.5/appendix/dependency-versions/coordinates.html[dependency management for 3.5] with https://docs.spring.io/spring-boot/4.0-SNAPSHOT/appendix/dependency-versions/coordinates.html[dependency management for 4.0.*] to determine how you'll be impacted dependency wise.
+
+
 === Removal of Spock
 
 This has been removed as it doesn't support Groovy 5 yet. So if you're using Spock you'll need to add an explicit dependency on it once the Groovy 5 support has been added.
