@@ -22,7 +22,6 @@ Before starting the upgrade, I strongly recommend upgrading to the latest versio
 
 Next, it's always a good idea to contrast https://docs.spring.io/spring-boot/3.5/appendix/dependency-versions/coordinates.html[dependency management for 3.5] with https://docs.spring.io/spring-boot/4.0-SNAPSHOT/appendix/dependency-versions/coordinates.html[dependency management for 4.0.*] to determine how you'll be impacted dependency wise.
 
-
 === Removal of Spock
 
 This has been removed as it doesn't support Groovy 5 yet. So if you're using Spock you'll need to add an explicit dependency on it once the Groovy 5 support has been added.
@@ -96,11 +95,11 @@ Given the Hibernate relocations, there have been certain dependency changes:
 
 Given that reactive support was removed from Spring Pulsar 2.0, Spring Boot will no longer autoconfigure Spring Pulsar Reactive nor manage the reactive Pulsar client.
 
-=== Things to keep in mind
+== Things to keep in mind
 
 We should also pay attention to the following.
 
-==== New modular design
+=== New modular design
 
 Spring Boot 4 sees a shift towards smaller, more focused modules rather than large jars.
 
@@ -110,15 +109,15 @@ As always, you're certainly not forced to use the starters, you can declare dire
 
 This also impacts the package organization as each one now follows the `org.springframework.<module>` pattern.
 
-==== JSpecify
+=== JSpecify
 
 `JSpecify` nullability annotations have been added, thus if you're using Kotlin or a null checker in your build, a compilation failure might happen because some types might now be (non-)nullable. The Spring nullability annotations have been deprecated in favour of these.
 
-==== Nullability
+=== Nullability
 
 * `javax.annotations.NonNull` and `org.springframework.lang.Nullable` can no longer be used to mark a parameter as optional, instead use `OptionalParameter`, or `org.jspecify.annotations.Nullable`.
 
-==== Elasticsearch
+=== Elasticsearch
 
 The https://www.elastic.co/docs/reference/elasticsearch/clients/java/transport/rest-client/[RestClient] has been deprecated in favour of https://www.elastic.co/docs/reference/elasticsearch/clients/java/transport/rest5-client/[Rest5-client].
 Accordingly, we should switch from `RestClientBuilderCustomizer` to `Rest5ClientBuilderCustomizer` to customize our client.
@@ -128,22 +127,22 @@ Accordingly, we should switch from `RestClientBuilderCustomizer` to `Rest5Client
 As part of this revamp, the client code has been gathered in `co.elastic.clients:elasticsearch-java`, including the sniffer support.
 Hence the `org.elasticsearch.client:elasticsearch-rest-client` and `org.elasticsearch.client:elasticsearch-rest-client-sniffer` modules are no longer required and thus no longer managed by Spring Boot's dependency management.
 
-==== Kafka
+=== Kafka
 
 `StreamBuilderFactoryBeanCustomizer` has been replaced with `StreamsBuilderFactoryBeanConfigurer`.
 One thing to keep in mind is that the default `Ordered` value is 0.
 
-==== Logback
+=== Logback
 
 The default character set for Logback has been aligned with the behaviour of Log4j2. Thus the default character set of a log file is `UTF-8`, and for a console log `Console#charset()` with a fallback to `UTF-8` if unavailable.
 
-==== Jackson
+=== Jackson
 
 Jackson 3 is now used as the preferred JSON library, which includes a new package name (from `com.fasterxml.jackson` to `tools.jackson`) except for `jackson-annotations` which remains to use the old group I and package structure. You can find the actual Jackson 3 change on their https://github.com/FasterXML/jackson/wiki/Jackson-Release-3.0#major-changesfeatures-in-30[wiki].
 
-Dependency management for Jackson 2 remains though, and you can still use a manually configured Jackson 2 `ObjectMapper` alongside the auto-configured Jackson 3 one. This means you shouldn't encounter any issues when using a library that requires Jackson 2.
+Dependency management for Jackson 2 remains though, and you can still use a manually configured Jackson 2 `ObjectMapper` alongside the autoconfigured Jackson 3 one. This means you shouldn't encounter any issues when using a library that requires Jackson 2. It is, however, important to keep in mind that Jackson 2 is shipped in a deprecated form.
 
-To increase the consistency with Jackson 3 certain classes have been renamed as well:
+To increase the consistency with Jackson 3, certain classes have been renamed as well:
 
 * `JsonObjectSerializer` to `ObjectValueSerializer`
 * `JsonValueDeserializer` to `ObjectValueDeserializer`
@@ -160,7 +159,7 @@ Certain classes have also been renamed to make it clearer they're specific to `J
 
 The same pattern applies to the supporting classes.
 
-==== Property mapper API changes
+=== Property mapper API changes
 
 The `PropertyMapper` class will no longer call adapter or predicate methods by default when the source value is `null`. This removes the need for the `alwaysApplyingNotNull` method, which has thus also been removed. If you want to keep the old behaviour you'll need to use the new `always` method.
 
@@ -174,11 +173,11 @@ To retain the old behaviour:
 
 `map.from(source::methodReturningNull).always().to(destination::stillInvoked);`
 
-==== Optional actuator endpoint parameters changes
+=== Optional actuator endpoint parameters changes
 
 These must now be annotated with JSpecify's `@Nullable`.
 
-==== Spring Retry changes
+=== Spring Retry changes
 
 The portfolio's moving from `Spring Retry` to the https://docs.spring.io/spring-framework/docs/7.0.x-SNAPSHOT/javadoc-api/org/springframework/core/retry/package-summary.html[new core features of Spring Framework]. Given this the dependency management of `Spring Retry` has been removed. So if your application relies on `Spring Retry` you will need to adapt your code to use the new version, or add an explicit dependency on it.
 
@@ -186,11 +185,11 @@ The portfolio's moving from `Spring Retry` to the https://docs.spring.io/spring-
 
 `Spring AMQP` is also following suit, and is introducing two dedicated customizers for retry features used by the `RetryTemplate` and message listeners: `RabbitTemplateRetrySettingsCustomizer` and `RabbitListenerRetrySettingsCustomizer`. Users of `RabbitRetryTemplateCustomizer` will need to migrate to one of these new interfaces.
 
-==== BootstrapRegistry & EnvironmentPostProcessor package changes
+=== BootstrapRegistry & EnvironmentPostProcessor package changes
 
 The former has moved from `org.springframework.boot` to `org.springframework.boot.bootstrap`, and the latter from `org.springframework.boot.env` to `org.springframework.boot`. If you've used these in your code or `spring.factories` files please remember to update these.
 
-==== Spring Session changes
+=== Spring Session changes
 
 In the continued spirit of clarity and consistency, the properties for Redis and MongoDB respectively have been moved to reflect their dependency on Spring Data.
 
@@ -243,7 +242,7 @@ For more information, please reference the [Configuration Metadata documentation
 The certificate validity threshold is no longer part of the SSL information contribution, to align the status `WILL_EXPIRE_SOON` will now also be `VALID`.
 Start and end of the certificate's validity remain part of the shared information.
 
-There's also a new `expiringChains` in the details of the health response that contains all certificate chain which have at least one certificate that will expire within the configured threshold through `management.health.ssl.certificate-validity-warning-threshold`.
+There's also a new `expiringChains` in the details of the health response that contains all certificate chains that have at least one certificate that will expire within the configured threshold through `management.health.ssl.certificate-validity-warning-threshold`.
 
 These changes will help reduce the number of false positives.
 
@@ -253,13 +252,13 @@ The new https://docs.spring.io/spring-framework/docs/7.0.x-SNAPSHOT/javadoc-api/
 
 === Task decoration
 
-Multiple `TaskDecorator` beans are now supported by the auto-configuration for task scheduling and execution respectively. 
+Multiple `TaskDecorator` beans are now supported by the autoconfiguration for task scheduling and execution respectively.
 In case there are multiple `TaskDecorator` beans a `CompositeTaskDecorator` bean ins created to delegate to them.
 They are individually invoked in the order defined by `@Order` and `@Ordered`.
 
 So rather than:
 
-[code,java]
+[source,java]
 ----
 @Bean
 public TaskDecorator customTaskDecorator() {
@@ -286,7 +285,7 @@ public TaskDecorator secondDecorator() {
 
 We can now do:
 
-[code,java]
+[source,java]
 ----
 @Bean
 @Order(1)
@@ -333,8 +332,8 @@ The `@HttpExchange` annotation is optional, but we can put it at the type level 
 
 === API Versioning
 
-API versioning is now auto-configured with Spring MVC and Spring WebFlu through the `spring.mvc.apiversion.*` or `spring.webflux.apiversion.*` properties respectively.
-If we need a more granular configuration we can create beans of types `ApiVersionResolver`, `ApiVersionParser` and `ApiVersionDeprecationHandler`.
+API versioning is now autoconfigured with Spring MVC and Spring WebFlu through the `spring.mvc.apiversion.*` or `spring.webflux.apiversion.*` properties respectively.
+If we need a more granular configuration, we can create beans of types `ApiVersionResolver`, `ApiVersionParser` and `ApiVersionDeprecationHandler`.
 
 [source,yaml]
 ----
@@ -412,10 +411,17 @@ We can now set `Spring-Boot-Jar-Type` to `development-tool` in our `MANIFEST.MF`
 * `OnlyOnceLoggingDenyMeterFilter` has been renamed to `MaximumAllowableTagsMeterFilter`
 * `HtmlUnit` attributes in `@AutoConfigureWebMvc` have been moved, and a new url attribute is now supported
 
+== Deprecations
+
+* Jackson 2 support is shipped in a deprecated form
+* The `org.springframework.boot.env.EnvironmentPostProcessor` class has been deprecated in favour of `org.springframework.boot.EnvironmentPostProcessor`
+* The `OperationMethod(Method method, OperationType operationType)` has been deprecated in favour of `OperationMethod(Method method, OperationType operationType, Predicate<Parameter> optionalParameters)`
+
 == Advice
 
-* If you get an auto-wiring failure for  `TestRestTemplate` you'll need to add a test-scoped dependency on `org.springframework.boot:spring-boot-starter-restclient`. This is related to new modular design.
+* If you get an auto-wiring failure for  `TestRestTemplate` you'll need to add a test-scoped dependency on `org.springframework.boot:spring-boot-starter-restclient`. This is related to the new modular design.
 * The `MockitoTestExecutionListener` which was deprecated, and usually only used indirectly has been removed. If you do notice that your `@Mock` or `@Captor` annotated fields are no longer working as expected you'll need to use the `Mockito` `MockitoExtension`.
+* Several reactive autoconfiguration classes have been renamed to be in line with the other classes
 
 == Thoughts
 
