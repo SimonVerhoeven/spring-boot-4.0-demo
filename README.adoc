@@ -70,14 +70,6 @@ In case this isn't desirable you can exclude it in the same manner as other loca
 
 The `spring-boot-tx` module has been renamed to `spring-boot-transaction`.
 
-=== Minimum requirement changes
-
-* Kotlin the minimum version is now Kotlin 2.2.
-* Gradle, you'll need to minimally be using 8.14 or 9.*.
-* A Servlet 6.1 compatible container is needed, this also means that the undertow starter, and ability to use it as an embedded server has been dropped as Undertow is not compatible yet.
-* The GraalVM native image baseline has been raised to 25
-* Spring boot new verifies whether native images support at least Java 25, if not, it'll refuse to start
-
 === HttpMessageConverters
 
 This has been deprecated given it had certain issues such as the conflation of client and server side converters.
@@ -94,6 +86,14 @@ Given the Hibernate relocations, there have been certain dependency changes:
 === Spring Pulsar
 
 Given that reactive support was removed from Spring Pulsar 2.0, Spring Boot will no longer autoconfigure Spring Pulsar Reactive nor manage the reactive Pulsar client.
+
+=== Minimum requirement changes
+
+* Kotlin the minimum version is now Kotlin 2.2.
+* Gradle, you'll need to minimally be using 8.14 or 9.*.
+* A Servlet 6.1 compatible container is needed, this also means that the undertow starter, and ability to use it as an embedded server has been dropped as Undertow is not compatible yet.
+* The GraalVM native image baseline has been raised to 25
+* Spring boot new verifies whether native images support at least Java 25, if not, it'll refuse to start
 
 == Things to keep in mind
 
