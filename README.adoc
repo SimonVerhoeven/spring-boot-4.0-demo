@@ -217,7 +217,28 @@ Alongside this, certain properties have been renamed:
 * `management.opentelemetry.logging.export.\*` to `management.opentelemetry.logging.export.otlp.*`
 * `management.zipkin.tracing.\**` to `management.tracing.export.zipkin.**`
 
+=== Starter harmonization
+
+Spring Boot further embraces its modular design, which also helps lighten its core.
+As part of this most technologies covered by Spring Boot now have a dedicated starter, with a starter companion.
+Now, there's no requirement to use the start POMs; we can also use direct module dependencies.
+
+For a full overview, I recommend reading the https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide[starter migration guide].
+
+Now, the Spring team and I fully understand that you might not want to overhaul your pom file, so there are two classic starter poms which provide all modules, but exclude all of their transitive dependencies: `spring-boot-starter-classic` and `spring-boot-starter-test-classic`.
+These will tide you over, but it's still recommended to move away from the classic starters when time allows.
+
+Several starters have also been deprecated, so as part of your upgrade, please immediately switch to the new ones:
+
+* `spring-boot-starter-oauth2-authorization-server` => `spring-boot-starter-security-oauth2-authorization-server`
+* `spring-boot-starter-oauth2-client` => `spring-boot-starter-security-oauth2-client`
+* `spring-boot-starter-oauth2-resource-server` => `spring-boot-starter-security-oauth2-resource-server`
+* `spring-boot-starter-web` => `spring-boot-starter-webmvc`
+* `spring-boot-starter-web-services` => `spring-boot-starter-webservices`
+
 == New
+
+Spring Boot 4 also brings us a lot of new features and possibilities.
 
 === Jersey Support
 
