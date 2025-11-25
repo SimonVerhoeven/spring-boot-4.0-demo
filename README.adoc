@@ -87,6 +87,12 @@ Given the Hibernate relocations, there have been certain dependency changes:
 
 Given that reactive support was removed from Spring Pulsar 2.0, Spring Boot will no longer autoconfigure Spring Pulsar Reactive nor manage the reactive Pulsar client.
 
+=== Removal of embedded launch scripts support
+
+The support for these scripts which were used on Unix-like operating systems to create fully executable jar files has been removed given it posed certain challenges, such as contradicting the recommendations for efficient deployments. There are alternatives that we can use such as the Gradle application plugin.
+
+We can still create uber jars with Spring Boot’s build plugins and run them using `java -jar`.
+
 === Minimum requirement changes
 
 * Kotlin the minimum version is now Kotlin 2.2.
