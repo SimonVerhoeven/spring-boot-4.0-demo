@@ -93,6 +93,10 @@ The support for these scripts which were used on Unix-like operating systems to 
 
 We can still create uber jars with Spring Boot’s build plugins and run them using `java -jar`.
 
+=== Spring Session Hazelcast & MongoDB
+
+Both of these now fall under the direct leadership of the respective teams, as such the direct support has been removed from Spring Boot.
+
 === Minimum requirement changes
 
 * Kotlin the minimum version is now Kotlin 2.2.
