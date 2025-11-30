@@ -132,6 +132,10 @@ Several starters have also been deprecated, so as part of your upgrade, please i
 * `spring-boot-starter-web` => `spring-boot-starter-webmvc`
 * `spring-boot-starter-web-services` => `spring-boot-starter-webservices`
 
+==== Package layout impact
+
+As part of the modularization, the package structure for modules has also been altered by starting each of them with `org.springframework.boot.<module>`. This will contain all relevant code, be it APIs, actuator-related support, et cetera.
+
 === JSpecify
 
 `JSpecify` nullability annotations have been added, thus if you're using Kotlin or a null checker in your build, a compilation failure might happen because some types might now be (non-)nullable. The Spring nullability annotations have been deprecated in favour of these.
