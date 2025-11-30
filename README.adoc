@@ -443,6 +443,7 @@ We can now set `Spring-Boot-Jar-Type` to `development-tool` in our `MANIFEST.MF`
 * `OpenTelemetryLoggingAutoConfiguration` has been extracted from `OpenTelemetrySdkAutoConfiguration`.
 * `OnlyOnceLoggingDenyMeterFilter` has been renamed to `MaximumAllowableTagsMeterFilter`
 * `HtmlUnit` attributes in `@AutoConfigureWebMvc` have been moved, and a new url attribute is now supported
+* https://docs.spring.io/spring-boot/reference/using/devtools.html[Spring Boot Developer Tools] Live Reload support is no longer enable by default, if you do want to use this feature please set `spring.devtools.livereload.enabled` to `true`
 
 == Deprecations
 
