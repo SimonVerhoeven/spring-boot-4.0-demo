@@ -249,6 +249,16 @@ Alongside this, certain properties have been renamed:
 
 These probes are now enabled by default, which also means that these groups will now be included in the health endpoint. If this isn't desirable, then you can disable them with the `management.endpoint.health.probes.enabled` property.
 
+=== Testing changes
+
+There are certain changes to the testing setup that we have to keep in mind:
+
+* the `@SpringBootTest` annotation no longer provides any MockMVC support, in case we do want to use `MockMVC` we will need to add an `@AutoConfigureMockMvc` annotation to the class
+* the `@SpringBootTest` annotation no longer provides any `WebClient` beans, in case we do want to use a `WebTestClient` we will need to add an `@AutoConfigureWebTestClient` annotation to the class
+* the `@SpringBootTest` annotation no longer provides any `TestRestTemplate` beans, in case we do want to use a `TestRestTemplate` we will need to add an `@AutoConfigureTestRestTemplate` annotation to the class. Also, please switch to the new `RestTestClient` and add the `AutoConfigureRestTestClient` annotation to the class
+* `HtmlUnit` specific settings have now moved under an `htmlUnit` attribute, so `@AutoConfigureMockMvc(webClientEnabled=false, webDriverEnabled=false)` will become `@AutoConfigureMockMvc(htmlUnit = @HtmlUnit(webClient = false, webDriver = false))`
+* in case we encounter compilation issues for our tests for `TestRestTemplate` we will need to add a test-scoped dependency on `org.springframework.boot:spring-boot-resttestclient` and update the reference to `org.springframework.boot.resttestclient.TestRestTemplate`
+
 == New
 
 Spring Boot 4 also brings us a lot of new features and possibilities.
