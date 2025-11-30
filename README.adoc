@@ -80,8 +80,8 @@ Instead, we should leverage `ClientHttpMessageConvertersCustomizer` and `ServerH
 
 Given the Hibernate relocations, there have been certain dependency changes:
 
-* hibernate-jpamodelgen has been replaced with hibernate-processor.
-* hibernate-proxool and hibernate-vibur are no longer published.
+* `hibernate-jpamodelgen` has been replaced with `hibernate-processor`.
+* `hibernate-proxool` and `hibernate-vibur` are no longer published.
 
 === Spring Pulsar
 
