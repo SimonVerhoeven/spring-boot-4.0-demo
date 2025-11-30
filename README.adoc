@@ -245,6 +245,10 @@ Alongside this, certain properties have been renamed:
 * `management.opentelemetry.logging.export.\*` to `management.opentelemetry.logging.export.otlp.*`
 * `management.zipkin.tracing.\**` to `management.tracing.export.zipkin.**`
 
+=== Liveness and readiness probes are now enabled by default
+
+These probes are now enabled by default, which also means that these groups will now by included in the health endpoint. If this isn't desireable, then you can disable them with the `management.endpoint.health.probes.enabled` property.
+
 == New
 
 Spring Boot 4 also brings us a lot of new features and possibilities.
