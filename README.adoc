@@ -97,6 +97,31 @@ We can still create uber jars with Spring Boot’s build plugins and run them us
 
 Both of these now fall under the direct leadership of the respective teams, as such the direct support has been removed from Spring Boot.
 
+=== Jackson
+
+Jackson 3 is now used as the preferred JSON library, which includes a new package name (from `com.fasterxml.jackson` to `tools.jackson`) except for `jackson-annotations` which remains to use the old group I and package structure. You can find the actual Jackson 3 change on their https://github.com/FasterXML/jackson/wiki/Jackson-Release-3.0#major-changesfeatures-in-30[wiki].
+
+Dependency management for Jackson 2 remains though, and you can still use a manually configured Jackson 2 `ObjectMapper` alongside the autoconfigured Jackson 3 one. This means you shouldn't encounter any issues when using a library that requires Jackson 2. It is, however, important to keep in mind that Jackson 2 is shipped in a deprecated form.
+
+==== Jackson 3
+
+To increase the consistency with Jackson 3, certain classes have been renamed as well:
+
+* `JsonObjectSerializer` to `ObjectValueSerializer`
+* `JsonValueDeserializer` to `ObjectValueDeserializer`
+* `Jackson2ObjectMapperBuilderCustomizer` to `JsonMapperBuilderCustomizer`
+
+Furthermore, the JSON-specific `spring.jackson.read.*` and `spring.jackson.write.*` properties have been moved to dedicated packages (respectively `spring.jackson.json.read` and `spring.jackson.json.write`).
+
+To assist with this migration, the `spring.jackson.use-jackson2-defaults` property has been added which when set to `true` will configure the `JsonMapper` with defaults that align as close as possible with the `Jackson 2` defaults in `Spring Boot 3.*`.
+
+Certain classes have also been renamed to make it clearer they're specific to `Jackson`, and aren't limited to `JSON` such as:
+
+* `JsonCompontent` to `@JacksonComponent`
+* `JsonMixin` to `JacksonMixin`
+
+The same pattern applies to the supporting classes.
+
 === Minimum requirement changes
 
 * Kotlin the minimum version is now Kotlin 2.2.
@@ -104,6 +129,7 @@ Both of these now fall under the direct leadership of the respective teams, as s
 * A Servlet 6.1 compatible container is needed; this also means that the undertow starter, and ability to use it as an embedded server has been dropped as Undertow is not compatible yet.
 * The GraalVM native image baseline has been raised to 25
 * Spring boot new verifies whether native images support at least Java 25, if not, it'll refuse to start
+* The minimum version of cyclonedx-gradle-plugin which is used to generate your Cyclone Software Bill of Material (SBOM) is now 3.0
 
 == Things to keep in mind
 
@@ -166,29 +192,6 @@ One thing to keep in mind is that the default `Ordered` value is 0.
 === Logback
 
 The default character set for Logback has been aligned with the behaviour of Log4j2. Thus the default character set of a log file is `UTF-8`, and for a console log `Console#charset()` with a fallback to `UTF-8` if unavailable.
-
-=== Jackson
-
-Jackson 3 is now used as the preferred JSON library, which includes a new package name (from `com.fasterxml.jackson` to `tools.jackson`) except for `jackson-annotations` which remains to use the old group I and package structure. You can find the actual Jackson 3 change on their https://github.com/FasterXML/jackson/wiki/Jackson-Release-3.0#major-changesfeatures-in-30[wiki].
-
-Dependency management for Jackson 2 remains though, and you can still use a manually configured Jackson 2 `ObjectMapper` alongside the autoconfigured Jackson 3 one. This means you shouldn't encounter any issues when using a library that requires Jackson 2. It is, however, important to keep in mind that Jackson 2 is shipped in a deprecated form.
-
-To increase the consistency with Jackson 3, certain classes have been renamed as well:
-
-* `JsonObjectSerializer` to `ObjectValueSerializer`
-* `JsonValueDeserializer` to `ObjectValueDeserializer`
-* `Jackson2ObjectMapperBuilderCustomizer` to `JsonMapperBuilderCustomizer`
-
-Furthermore, the JSON-specific `spring.jackson.read.*` and `spring.jackson.write.*` properties have been moved to dedicated packages (respectively `spring.jackson.json.read` and `spring.jackson.json.write`).
-
-To assist with this migration, the `spring.jackson.use-jackson2-defaults` property has been added which when set to `true` will configure the `JsonMapper` with defaults that align as close as possible with the `Jackson 2` defaults in `Spring Boot 3.*`.
-
-Certain classes have also been renamed to make it clearer they're specific to `Jackson`, and aren't limited to `JSON` such as:
-
-* `JsonCompontent` to `@JacksonComponent`
-* `JsonMixin` to `JacksonMixin`
-
-The same pattern applies to the supporting classes.
 
 === Property mapper API changes
 
