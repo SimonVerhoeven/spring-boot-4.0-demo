@@ -247,7 +247,7 @@ Alongside this, certain properties have been renamed:
 
 === Liveness and readiness probes are now enabled by default
 
-These probes are now enabled by default, which also means that these groups will now by included in the health endpoint. If this isn't desireable, then you can disable them with the `management.endpoint.health.probes.enabled` property.
+These probes are now enabled by default, which also means that these groups will now be included in the health endpoint. If this isn't desirable, then you can disable them with the `management.endpoint.health.probes.enabled` property.
 
 == New
 
