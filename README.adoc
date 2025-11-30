@@ -34,11 +34,11 @@ This is now part of Spring Security, see for reference the https://spring.io/blo
 
 This release switches to Testcontainers 2.0 in which all modules have been prefixed with `testcontainers-`. and the container classes have been moved to a package matching the name of the module. So please remember to update your dependencies accordingly.
 
-For reference please check the https://github.com/testcontainers/testcontainers-java/releases/tag/2.0.0[Testcontainers 2.0 release notes].
+For reference, please check the https://github.com/testcontainers/testcontainers-java/releases/tag/2.0.0[Testcontainers 2.0 release notes].
 
 === Removal of Uber-jar loader support
 
-As the classic uber-jar loader is no longer included in this release we'll need to remove any loader implementation configuration from our build file.
+As the classic uber-jar loader is no longer included in this release, we'll need to remove any loader implementation configuration from our build file.
 
 In case of Maven this will be: `<loaderImplementation>CLASSIC</loaderImplementation>`.
 
@@ -46,23 +46,23 @@ For Gradle: `loaderImplementation = org.springframework.boot.loader.tools.Loader
 
 === Optional dependencies
 
-These are no longer included in uber jars, in case you need them you'll need to set the configuration setting `includeOptional` to `true`.
+These are no longer included in uber jars; in case you need them you'll need to set the configuration setting `includeOptional` to `true`.
 
 === AOP starter renamed to AspectJ
 
-To make the scope of this starter clearer it has been renamed from `spring-boot-starter-aop` to `spring-boot-starter-aspectj`.
+To clarify the scope of this starter, it has been renamed from `spring-boot-starter-aop` to `spring-boot-starter-aspectj`.
 
 Before renaming it, please do check if you actually use something `AspectJ` related such as an `org.aspectj.lang.annotation` annotation. If this isn't the case you can most likely remove this starter.
 
 === Clearer private API - Auto-configuration classes
 
-Non-constant public members have been removed from auto-configuration classes, to make it clearer that auto-configuration was never meant as a public API.
+Non-constant public members have been removed from autoconfiguration classes, to make it clearer that autoconfiguration was never meant as a public API.
 
 === Fonts has been added to Common Static Locations
 
 If you're using `PathRequest#toStaticResources` beware that Spring Boot 4.0 adds a location to `/fonts/**` with the same security settings as your existing configuration.
 
-In case this isn't desirable you can exclude it in the same manner as other locations:
+In case this isn't desirable, you can exclude it in the same manner as other locations:
 
 `pathRequest.toStaticResources().atCommonLocations().excluding(StaticResourceLocation.FONTS);`
 
@@ -89,7 +89,7 @@ Given that reactive support was removed from Spring Pulsar 2.0, Spring Boot will
 
 === Removal of embedded launch scripts support
 
-The support for these scripts which were used on Unix-like operating systems to create fully executable jar files has been removed given it posed certain challenges, such as contradicting the recommendations for efficient deployments. There are alternatives that we can use such as the Gradle application plugin.
+The support for these scripts which were used on Unix-like operating systems to create fully executable jar files has been removed given it posed certain challenges, such as contradicting the recommendations for efficient deployments. There are alternatives that we can use, such as the Gradle application plugin.
 
 We can still create uber jars with Spring Boot’s build plugins and run them using `java -jar`.
 
@@ -101,7 +101,7 @@ Both of these now fall under the direct leadership of the respective teams, as s
 
 * Kotlin the minimum version is now Kotlin 2.2.
 * Gradle, you'll need to minimally be using 8.14 or 9.*.
-* A Servlet 6.1 compatible container is needed, this also means that the undertow starter, and ability to use it as an embedded server has been dropped as Undertow is not compatible yet.
+* A Servlet 6.1 compatible container is needed; this also means that the undertow starter, and ability to use it as an embedded server has been dropped as Undertow is not compatible yet.
 * The GraalVM native image baseline has been raised to 25
 * Spring boot new verifies whether native images support at least Java 25, if not, it'll refuse to start
 
@@ -347,7 +347,7 @@ We can, for example, leverage this to target a running server when performing in
 
 === HttpServiceClient
 
-As of this release, auto-configuration for HTTP service clients and their properties are included.
+As of this release, autoconfiguration for HTTP service clients and their properties are included.
 All we need to do is annotate an interface with `@HttpExchange` or one of its method-specific variants such as `@PostExchange`.
 
 [source,java]
@@ -408,7 +408,7 @@ There have been various enhancements such as the DevTools restart, further refin
 
 === Micrometer
 
-Support has been added for the auto-configuration of metric aspects for `@MeterTag` on methods annotated with `@Counted` and `@Timed` with a SpEL-based `ValueExpressionResolver` .
+Support has been added for the autoconfiguration of metric aspects for `@MeterTag` on methods annotated with `@Counted` and `@Timed` with a SpEL-based `ValueExpressionResolver` .
 
  Furthermore, support for `@ObservationKeyValue` has also been added
 
