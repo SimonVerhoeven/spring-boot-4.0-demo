@@ -99,11 +99,9 @@ Both of these now fall under the direct leadership of the respective teams, as s
 
 === Jackson
 
-Jackson 3 is now used as the preferred JSON library, which includes a new package name (from `com.fasterxml.jackson` to `tools.jackson`) except for `jackson-annotations` which remains to use the old group I and package structure. You can find the actual Jackson 3 change on their https://github.com/FasterXML/jackson/wiki/Jackson-Release-3.0#major-changesfeatures-in-30[wiki].
+Jackson 3 is now used as the preferred JSON library, which includes a new package name (from `com.fasterxml.jackson` to `tools.jackson`) except for `jackson-annotations` which remains to use the old group and package structure. You can find the full overview of the Jackson 3 changes on their https://github.com/FasterXML/jackson/wiki/Jackson-Release-3.0#major-changesfeatures-in-30[wiki].
 
 Dependency management for Jackson 2 remains though, and you can still use a manually configured Jackson 2 `ObjectMapper` alongside the autoconfigured Jackson 3 one. This means you shouldn't encounter any issues when using a library that requires Jackson 2. It is, however, important to keep in mind that Jackson 2 is shipped in a deprecated form.
-
-==== Jackson 3
 
 To increase the consistency with Jackson 3, certain classes have been renamed as well:
 
@@ -113,14 +111,20 @@ To increase the consistency with Jackson 3, certain classes have been renamed as
 
 Furthermore, the JSON-specific `spring.jackson.read.*` and `spring.jackson.write.*` properties have been moved to dedicated packages (respectively `spring.jackson.json.read` and `spring.jackson.json.write`).
 
-To assist with this migration, the `spring.jackson.use-jackson2-defaults` property has been added which when set to `true` will configure the `JsonMapper` with defaults that align as close as possible with the `Jackson 2` defaults in `Spring Boot 3.*`.
-
-Certain classes have also been renamed to make it clearer they're specific to `Jackson`, and aren't limited to `JSON` such as:
+Certain classes have also been renamed to clarify they're specific to `Jackson`, and aren't limited to `JSON` such as:
 
 * `JsonCompontent` to `@JacksonComponent`
 * `JsonMixin` to `JacksonMixin`
 
 The same pattern applies to the supporting classes.
+
+To assist with this migration, the `spring.jackson.use-jackson2-defaults` property has been added which when set to `true` will configure the `JsonMapper` with defaults that align as close as possible with the `Jackson 2` defaults in `Spring Boot 3.*`.
+
+In case you do encounter issues with the migration to Jackson 3, the Spring team has added a `spring-boot-jackson2` module as a stop-gap measure module. Do keep in mind that this module has immediately been deprecated and will be removed in a future release.
+
+The Jackson 2 properties are now available through `spring.jackson2`.
+
+For more details on using Jackson 2 in combination with Spring Boot 4 I recommend checking out the https://docs.spring.io/spring-boot/4.0-SNAPSHOT/reference/features/json.html#features.json.jackson2[Spring Boot 4 - Jackson 2 reference documentation].
 
 === Minimum requirement changes
 
