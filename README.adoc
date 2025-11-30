@@ -136,6 +136,10 @@ Several starters have also been deprecated, so as part of your upgrade, please i
 
 As part of the modularization, the package structure for modules has also been altered by starting each of them with `org.springframework.boot.<module>`. This will contain all relevant code, be it APIs, actuator-related support, et cetera.
 
+==== Advice
+
+Given the modularization changes, it's not recommended to support both Spring Boot 3 and 4 within the same project.
+
 === JSpecify
 
 `JSpecify` nullability annotations have been added, thus if you're using Kotlin or a null checker in your build, a compilation failure might happen because some types might now be (non-)nullable. The Spring nullability annotations have been deprecated in favour of these.
