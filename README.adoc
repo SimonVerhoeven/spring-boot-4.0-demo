@@ -186,7 +186,7 @@ Accordingly, we should switch from `RestClientBuilderCustomizer` to `Rest5Client
 `ElasticSearchClient` and `ReactiveElasticsearchClient` have been updated to use this updated version internally.
 
 As part of this revamp, the client code has been gathered in `co.elastic.clients:elasticsearch-java`, including the sniffer support.
-Hence the `org.elasticsearch.client:elasticsearch-rest-client` and `org.elasticsearch.client:elasticsearch-rest-client-sniffer` modules are no longer required and thus no longer managed by Spring Boot's dependency management.
+Hence, the `org.elasticsearch.client:elasticsearch-rest-client` and `org.elasticsearch.client:elasticsearch-rest-client-sniffer` modules are no longer required and thus no longer managed by Spring Boot's dependency management.
 
 === Kafka
 
@@ -258,6 +258,10 @@ There are certain changes to the testing setup that we have to keep in mind:
 * the `@SpringBootTest` annotation no longer provides any `TestRestTemplate` beans, in case we do want to use a `TestRestTemplate` we will need to add an `@AutoConfigureTestRestTemplate` annotation to the class. Also, please switch to the new `RestTestClient` and add the `AutoConfigureRestTestClient` annotation to the class
 * `HtmlUnit` specific settings have now moved under an `htmlUnit` attribute, so `@AutoConfigureMockMvc(webClientEnabled=false, webDriverEnabled=false)` will become `@AutoConfigureMockMvc(htmlUnit = @HtmlUnit(webClient = false, webDriver = false))`
 * in case we encounter compilation issues for our tests for `TestRestTemplate` we will need to add a test-scoped dependency on `org.springframework.boot:spring-boot-resttestclient` and update the reference to `org.springframework.boot.resttestclient.TestRestTemplate`
+
+=== `@PropertyMapping` annotation changes
+
+This annotation has been moved from `org.springframework.boot.test.autoconfigure.properties` to `org.springframework.boot.test.context`. Its `skip` attribute now expects a `org.springframework.boot.test.context.PropertyMapping.Skip` value rather than a `org.springframework.boot.test.autoconfigure.properties.Skip` one.
 
 == New
 
@@ -458,7 +462,7 @@ The autoconfiguration for observability has been adapter to autoconfigure Microm
 
 We can now set `Spring-Boot-Jar-Type` to `development-tool` in our `MANIFEST.MF` file to exclude dependencies from uber jars.
 
-=== Miscellaneous
+=== Varia
 
 * AWS Elastic Container Service is now a recognized https://docs.spring.io/spring-boot/api/java/org/springframework/boot/cloud/CloudPlatform.html[CloudPlatform].
 * `OpenTelemetryLoggingAutoConfiguration` has been extracted from `OpenTelemetrySdkAutoConfiguration`.
