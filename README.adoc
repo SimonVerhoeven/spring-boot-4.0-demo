@@ -3,11 +3,12 @@
 :toc-placement:
 :toclevels: 3
 
-Spring Boot 4.0 was released on the 20th of November 2025.
+Spring Boot 4.0 was released on the 20th of November 2025 and is based on Spring Framework 7.
+So you automatically get all of its amazing new features, such as the built-in resiliency changes and the portfolio-wide null safety with `JSpecify`. In case you haven't had the chance to explore the changes yet, I recommend checking out my https://github.com/SimonVerhoeven/spring-framework-7-demo[Spring Framework 7 demo].
 
 == Interesting
 
-You can now pull the Spring boot milestone and release candidate artifacts from Maven Central, whereas previously you needed to pull them from Spring's repository.
+You can now pull all the Spring boot release artifacts, including the milestone and release candidate artifacts from Maven Central, whereas previously you needed to pull them from Spring's repository.
 This makes our dependency management easier, smoothens our CI/CD integration, and has enhanced compatibility with secured build tools and repositories.
 
 You can find the dependencies at: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter/[Maven Repository - Spring Boot Starter].
@@ -32,7 +33,7 @@ This is now part of Spring Security, see for reference the https://spring.io/blo
 
 === Testcontainers 2.0
 
-This release switches to Testcontainers 2.0 in which all modules have been prefixed with `testcontainers-`. and the container classes have been moved to a package matching the name of the module. So please remember to update your dependencies accordingly.
+This release switches to Testcontainers 2.0 in which all modules have been prefixed with `testcontainers-` and the container classes have been moved to a package matching the name of the module. So please remember to update your dependencies accordingly.
 
 For reference, please check the https://github.com/testcontainers/testcontainers-java/releases/tag/2.0.0[Testcontainers 2.0 release notes].
 
@@ -113,7 +114,7 @@ Furthermore, the JSON-specific `spring.jackson.read.*` and `spring.jackson.write
 
 Certain classes have also been renamed to clarify they're specific to `Jackson`, and aren't limited to `JSON` such as:
 
-* `JsonCompontent` to `@JacksonComponent`
+* `JsonComponent` to `@JacksonComponent`
 * `JsonMixin` to `JacksonMixin`
 
 The same pattern applies to the supporting classes.
@@ -132,7 +133,7 @@ For more details on using Jackson 2 in combination with Spring Boot 4 I recommen
 * Gradle, you'll need to minimally be using 8.14 or 9.*.
 * A Servlet 6.1 compatible container is needed; this also means that the undertow starter, and ability to use it as an embedded server has been dropped as Undertow is not compatible yet.
 * The GraalVM native image baseline has been raised to 25
-* Spring boot new verifies whether native images support at least Java 25, if not, it'll refuse to start
+* Spring boot now verifies whether native images support at least Java 25, if not, it'll refuse to start
 * The minimum version of cyclonedx-gradle-plugin which is used to generate your Cyclone Software Bill of Material (SBOM) is now 3.0
 
 == Things to keep in mind
@@ -219,7 +220,7 @@ These must now be annotated with JSpecify's `@Nullable`.
 
 The portfolio's moving from `Spring Retry` to the https://docs.spring.io/spring-framework/docs/7.0.x-SNAPSHOT/javadoc-api/org/springframework/core/retry/package-summary.html[new core features of Spring Framework]. Given this the dependency management of `Spring Retry` has been removed. So if your application relies on `Spring Retry` you will need to adapt your code to use the new version, or add an explicit dependency on it.
 
-`Spring Kafka` has also moved its retry capabilities, which also sees `spring.kafka.retry.topic.backoff.random` being replaced with `spring.kafka.retry.topic.backoff.jitter`. This new property also gives us more flexibility as this allows us to specify the value to be randomly added or substracted, whereas the old version only accepted whether there should be backoff delays.
+`Spring Kafka` has also moved its retry capabilities, which also sees `spring.kafka.retry.topic.backoff.random` being replaced with `spring.kafka.retry.topic.backoff.jitter`. This new property also gives us more flexibility as this allows us to specify the value to be randomly added or subtracted, whereas the old version only accepted whether there should be backoff delays.
 
 `Spring AMQP` is also following suit, and is introducing two dedicated customizers for retry features used by the `RetryTemplate` and message listeners: `RabbitTemplateRetrySettingsCustomizer` and `RabbitListenerRetrySettingsCustomizer`. Users of `RabbitRetryTemplateCustomizer` will need to migrate to one of these new interfaces.
 
@@ -277,7 +278,7 @@ You no longer need to include Spring DataMongoDB for the health indicators, the 
 
 Spring Data MongoDB no longer provides default representations for `BigDecimal` and `BigInteger`. An explicit configuration is now expected through the new properties `spring.data.mongodb.representation.big-decimal` and `spring.mongodb.representation.uuid` respectively.
 
-Furthermore, some properties for configuring MongoDB have been renamed to more clearly reflect whether `Spring Data MongoDB is required`.
+Furthermore, some properties for configuring MongoDB have been renamed to more clearly reflect whether `Spring Data MongoDB` is required.
 
 To clarify this distinction, these properties which previously begin with `spring.data.mongodb` will now begin with `spring.mongodb`.
 
@@ -293,7 +294,7 @@ Management-related properties such as `management.health.mongo.enabled` have bee
 
 Types annotated with `@ConfigurationProperties` can now reference types in a different module.
 If needed, add the annotation processor, and flag the type with `@ConfigurationPropertiesSource`.
-For more information, please reference the [Configuration Metadata documentation].
+For more information, please reference the https://docs.spring.io/spring-boot/4.0-SNAPSHOT/specification/configuration-metadata/index.html[Configuration Metadata documentation].
 
 === SSL changes
 
@@ -311,7 +312,7 @@ The new https://docs.spring.io/spring-framework/docs/7.0.x-SNAPSHOT/javadoc-api/
 === Task decoration
 
 Multiple `TaskDecorator` beans are now supported by the autoconfiguration for task scheduling and execution respectively.
-In case there are multiple `TaskDecorator` beans a `CompositeTaskDecorator` bean ins created to delegate to them.
+In case there are multiple `TaskDecorator` beans a `CompositeTaskDecorator` bean is created to delegate to them.
 They are individually invoked in the order defined by `@Order` and `@Ordered`.
 
 So rather than:
@@ -366,7 +367,7 @@ public TaskDecorator secondDecorator() {
 
 === RestTestClient
 
-The new https://docs.spring.io/spring-framework/reference/7.0/testing/resttestclient.html[RestTestClient] can now be autowired in a `@SpringBootTest` annotated test, or when `@AutoConigureMockMvc` is used which will then operate on the underlying `MockMvc` instance.
+The new https://docs.spring.io/spring-framework/reference/7.0/testing/resttestclient.html[RestTestClient] can now be autowired in a `@SpringBootTest` annotated test, or when `@AutoConfigureMockMvc` is used which will then operate on the underlying `MockMvc` instance.
 
 We can, for example, leverage this to target a running server when performing integration tests.
 
@@ -386,11 +387,11 @@ public interface MessageService {
 }
 ----
 
-The `@HttpExchange` annotation is optional, but we can put it at the type level to eclare common attributes for all of our methods such as the `url`, or what we accept.
+The `@HttpExchange` annotation is optional, but we can put it at the type level to declare common attributes for all of our methods such as the `url`, or what we accept.
 
 === API Versioning
 
-API versioning is now autoconfigured with Spring MVC and Spring WebFlu through the `spring.mvc.apiversion.*` or `spring.webflux.apiversion.*` properties respectively.
+API versioning is now autoconfigured with Spring MVC and Spring WebFlux through the `spring.mvc.apiversion.*` or `spring.webflux.apiversion.*` properties respectively.
 If we need a more granular configuration, we can create beans of types `ApiVersionResolver`, `ApiVersionParser` and `ApiVersionDeprecationHandler`.
 
 [source,yaml]
@@ -419,7 +420,7 @@ The exception translation property has also moved from `spring.dao.exceptiontran
 
 === Jackson
 
-We can now en- and disable `DataTimeFeature` settings on the auto-configured `JsonMapper` through the `spring.jackson.datetime.<feature-name>` properties.
+We can now en- and disable `DateTimeFeature` settings on the auto-configured `JsonMapper` through the `spring.jackson.datetime.<feature-name>` properties.
 
 === Kotlin
 
@@ -444,7 +445,7 @@ The MongoDBAtlasLocalContainer is now also supported by the testcontainers `@Ser
 * The error message for when configuration property binding fails due to a class not found error has been improved
 * Autoconfigured HTTP Clients that are backed by the JDK `HTTPClient` will now use virtual threading when `spring.threads.virtual.enabled` is `true`
 * We can now en- and disable console logging through the new `logging.console.enabled` property
-* The liveliness and readiness probe are now enabled by default
+* The liveness and readiness probe are now enabled by default
 
 === Redis
 
@@ -452,11 +453,11 @@ We also see some Redis related changes.
 
 ==== Static Master/Replica support by Letuce
 
-All we need to do is provide a list of static noes to the new `spring.data.redis.masterreplica.nodes` property.
+All we need to do is provide a list of static nodes to the new `spring.data.redis.masterreplica.nodes` property.
 
 ==== Observability
 
-The autoconfiguration for observability has been adapter to autoconfigure MicrometerTracing, rather than MicrometerCommandLatencyRecorder. The former operates on the Observation API and provides both metrics and spans.
+The autoconfiguration for observability has been adapted to autoconfigure MicrometerTracing, rather than MicrometerCommandLatencyRecorder. The former operates on the Observation API and provides both metrics and spans.
 
 === Dependencies
 
@@ -468,7 +469,7 @@ We can now set `Spring-Boot-Jar-Type` to `development-tool` in our `MANIFEST.MF`
 * `OpenTelemetryLoggingAutoConfiguration` has been extracted from `OpenTelemetrySdkAutoConfiguration`.
 * `OnlyOnceLoggingDenyMeterFilter` has been renamed to `MaximumAllowableTagsMeterFilter`
 * `HtmlUnit` attributes in `@AutoConfigureWebMvc` have been moved, and a new url attribute is now supported
-* https://docs.spring.io/spring-boot/reference/using/devtools.html[Spring Boot Developer Tools] Live Reload support is no longer enable by default, if you do want to use this feature please set `spring.devtools.livereload.enabled` to `true`
+* https://docs.spring.io/spring-boot/reference/using/devtools.html[Spring Boot Developer Tools] Live Reload support is no longer enabled by default, if you do want to use this feature please set `spring.devtools.livereload.enabled` to `true`
 
 == Deprecations
 
