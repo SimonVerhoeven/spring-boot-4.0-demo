@@ -176,7 +176,7 @@ Given the modularization changes, it's not recommended to support both Spring Bo
 
 === Nullability
 
-* `javax.annotations.NonNull` and `org.springframework.lang.Nullable` can no longer be used to mark a parameter as optional, instead use `OptionalParameter`, or `org.jspecify.annotations.Nullable`.
+* `javax.annotations.NonNull` and `org.springframework.lang.Nullable` can no longer be used to mark an Actuator endpoint parameter as optional, instead use `org.jspecify.annotations.Nullable`.
 
 === Elasticsearch
 
